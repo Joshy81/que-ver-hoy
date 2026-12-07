@@ -1709,6 +1709,183 @@
     // =========================================================================
     const TMDB_PROXY_URL = "https://que-ver-hoy-tmdb.joshy81.workers.dev";
 
+    const GENRE_TO_TMDB_ID = {
+      "Acción": 28,
+      "Animación": 16,
+      "Aventura": 12,
+      "Bélico / Guerra": 10752,
+      "Biografía": 36,
+      "Ciencia Ficción": 878,
+      "Comedia": 35,
+      "Crimen": 80,
+      "Documental": 99,
+      "Drama": 18,
+      "Familiar": 10751,
+      "Fantasía": 14,
+      "Histórica": 36,
+      "Infantil": 10751,
+      "Misterio": 9648,
+      "Musical": 10402,
+      "Romance": 10749,
+      "Suspenso / Thriller": 53,
+      "Terror": 27,
+      "Western / Viejo Oeste": 37
+    };
+
+    const SUBGENRE_TO_TMDB_GENRES = {
+      "Alta Fantasía": [14, 12],
+      "Amistad y Camaradería": [10751, 35, 18],
+      "Apocalipsis / Fin del Mundo": [878, 53],
+      "Artes Marciales": [28, 12],
+      "Atracos / Robos Perfectos": [80, 53],
+      "Basada en Hechos Reales": [18, 36],
+      "Bíblica / Épica": [36, 18],
+      "Catástrofes Naturales": [28, 53, 878],
+      "Comedia Negra": [35, 80],
+      "Comedia Romántica": [35, 10749],
+      "Comedia Mexicana": [35],
+      "Coming-of-Age / Juventud": [18, 10751],
+      "Conciertos y Música": [10402, 99],
+      "Crimen Real / Detectives": [80, 9648],
+      "Cyberpunk / Futurista": [878, 28],
+      "Día de Muertos": [16, 14, 10751],
+      "Distopía": [878, 53],
+      "Drama Familiar": [18, 10751],
+      "Drama Psicológico": [18, 53, 9648],
+      "Espionaje / Agentes": [28, 53, 12],
+      "Extraterrestres / Ovnis": [878, 12],
+      "Fantasmas / Paranormal": [27, 9648, 14],
+      "Fe y Superación": [18, 10751],
+      "Halloween / Brujas": [27, 14],
+      "Inteligencia Artificial": [878, 53],
+      "Juicios / Legal": [18, 80],
+      "Mafia y Gánsteres": [80, 18],
+      "Navideñas / Decembrinas": [10751, 35, 14],
+      "Ópera Espacial": [878, 12],
+      "Parodia / Sátira": [35],
+      "Policiaca": [80, 53],
+      "Posapocalíptica": [878, 28, 12],
+      "Road Trip / Viaje en Carretera": [12, 35, 18],
+      "Slasher / Asesinos": [27, 53],
+      "Sobrenatural": [27, 14, 9648],
+      "Superhéroes": [28, 12, 878],
+      "Supervivencia Extrema": [12, 53, 18],
+      "Terror Psicológico": [27, 53, 9648],
+      "Viajes en el Tiempo": [878, 12, 14],
+      "Zombis y Vampiros": [27, 53]
+    };
+
+    const SUBGENRE_KEYWORDS = {
+      "Navideñas / Decembrinas": ["navidad", "navideñ", "nochebuena", "santa claus", "christmas", "xmas", "grinch", "elf", "noël", "decembrin"],
+      "Día de Muertos": ["día de muertos", "dia de muertos", "calavera", "ofrenda", "cempasúchil", "cempasuchil", "coco", "nahuala"],
+      "Halloween / Brujas": ["halloween", "bruja", "brujas", "witch", "hocus pocus", "calabaza"],
+      "Zombis y Vampiros": ["zombi", "zombie", "vampiro", "vampire", "no muertos"],
+      "Viajes en el Tiempo": ["tiempo", "time travel", "futuro", "pasado", "delorean"],
+      "Superhéroes": ["superhéroe", "superheroe", "superhero", "batman", "spider-man", "spiderman", "deadpool", "wolverine", "avengers"]
+    };
+
+    function getTmdbFilterConfig() {
+      const gArr = Array.from(selectedGenres);
+      const sArr = Array.from(selectedSubgenres);
+
+      const requiredGenreIds = new Set();
+      const optionalGenreIds = new Set();
+
+      gArr.forEach(g => {
+        const id = GENRE_TO_TMDB_ID[g];
+        if (id) {
+          requiredGenreIds.add(id);
+          optionalGenreIds.add(id);
+        }
+      });
+
+      sArr.forEach(s => {
+        const mapped = SUBGENRE_TO_TMDB_GENRES[s] || [];
+        mapped.forEach(id => optionalGenreIds.add(id));
+        // Si no se eligió género principal, el primer género del subgénero ayuda a acotar
+        if (gArr.length === 0 && mapped.length > 0) {
+          requiredGenreIds.add(mapped[0]);
+        }
+      });
+
+      const userExplicitlyWantsHorror =
+        gArr.includes("Terror") ||
+        gArr.includes("Suspenso / Thriller") ||
+        sArr.some(s => ["Fantasmas / Paranormal", "Halloween / Brujas", "Slasher / Asesinos", "Sobrenatural", "Terror Psicológico", "Zombis y Vampiros"].includes(s));
+
+      const blockedGenreIds = new Set();
+      if (!userExplicitlyWantsHorror) {
+        const lightOrAdventureSelected =
+          gArr.some(g => ["Familiar", "Fantasía", "Comedia", "Animación", "Infantil", "Romance", "Aventura", "Musical"].includes(g)) ||
+          sArr.some(s => ["Navideñas / Decembrinas", "Alta Fantasía", "Comedia Romántica", "Comedia Mexicana", "Drama Familiar", "Fe y Superación"].includes(s));
+
+        if (lightOrAdventureSelected) {
+          blockedGenreIds.add(27); // Terror
+          blockedGenreIds.add(53); // Suspenso / Thriller
+        }
+      }
+
+      return {
+        gArr,
+        sArr,
+        requiredGenreIds: Array.from(requiredGenreIds),
+        optionalGenreIds: Array.from(optionalGenreIds),
+        blockedGenreIds: Array.from(blockedGenreIds)
+      };
+    }
+
+    function movieMatchesTmdbFilters(tmdbMovie, cfg) {
+      const ids = Array.isArray(tmdbMovie.genre_ids) ? tmdbMovie.genre_ids : [];
+      const textBlob = `${tmdbMovie.title || ""} ${tmdbMovie.original_title || ""} ${tmdbMovie.overview || ""}`.toLowerCase();
+
+      // Bloquear géneros incompatibles
+      if (cfg.blockedGenreIds.some(bId => ids.includes(bId))) {
+        return false;
+      }
+
+      // Validar géneros explícitos seleccionados
+      if (cfg.gArr.length > 0) {
+        const mappedIds = cfg.gArr.map(g => GENRE_TO_TMDB_ID[g]).filter(Boolean);
+        if (matchMode === "AND") {
+          if (!mappedIds.every(id => ids.includes(id))) return false;
+        } else {
+          const matchesGenre = mappedIds.some(id => ids.includes(id));
+          const matchesSubgenre = cfg.sArr.some(s => {
+            const subIds = SUBGENRE_TO_TMDB_GENRES[s] || [];
+            return subIds.some(id => ids.includes(id));
+          });
+          if (!matchesGenre && !matchesSubgenre) return false;
+        }
+      }
+
+      // Validar subgéneros / palabras clave específicas (ej. Navideñas)
+      if (cfg.sArr.length > 0) {
+        if (matchMode === "AND") {
+          for (const s of cfg.sArr) {
+            const subIds = SUBGENRE_TO_TMDB_GENRES[s] || [];
+            if (subIds.length > 0 && !subIds.some(id => ids.includes(id))) return false;
+
+            const kwList = SUBGENRE_KEYWORDS[s];
+            if (kwList && !kwList.some(kw => textBlob.includes(kw))) return false;
+          }
+        } else {
+          // En modo OR, si el único criterio es una temática con palabras clave (como Navideñas), priorizar coherencia
+          if (cfg.gArr.length === 0 && cfg.sArr.length === 1) {
+            const kwList = SUBGENRE_KEYWORDS[cfg.sArr[0]];
+            if (kwList && !kwList.some(kw => textBlob.includes(kw))) return false;
+          }
+        }
+      }
+
+      return true;
+    }
+
+    function showNoMatchesState() {
+      document.getElementById("emptyStateView").classList.add("hidden");
+      document.getElementById("movieResultView").classList.add("hidden");
+      document.getElementById("emptyResultView").classList.remove("hidden");
+    }
+
     async function fetchRandomFromTmdb() {
       const btn = document.getElementById("spinMainBtn");
       const icon = document.getElementById("spinMainIcon");
@@ -1718,16 +1895,53 @@
       try {
         const minVote = (parseInt(document.getElementById("minRatingSlider").value, 10) / 10).toFixed(1);
         const maxRuntime = document.getElementById("maxRuntimeSlider").value;
-        const page = Math.floor(Math.random() * 5) + 1;
+        const cfg = getTmdbFilterConfig();
 
-        const discoverUrl = `${TMDB_PROXY_URL}?endpoint=discover&minVote=${encodeURIComponent(minVote)}&maxRuntime=${encodeURIComponent(maxRuntime)}&page=${page}`;
-        const response = await fetch(discoverUrl);
-        if (!response.ok) throw new Error("Error en Worker TMDB");
-        const data = await response.json();
+        const genreParam = matchMode === "AND"
+          ? cfg.requiredGenreIds.join(",")
+          : cfg.optionalGenreIds.join("|");
 
-        if (!data.results || data.results.length === 0) throw new Error("Sin resultados");
+        const withoutParam = cfg.blockedGenreIds.join(",");
+        const pagesToTry = [1, 2, 3, Math.floor(Math.random() * 5) + 1].filter((v, i, a) => a.indexOf(v) === i);
 
-        const pick = data.results[Math.floor(Math.random() * data.results.length)];
+        let validPool = [];
+
+        for (const p of pagesToTry) {
+          const params = new URLSearchParams({
+            endpoint: "discover",
+            minVote: String(minVote),
+            maxRuntime: String(maxRuntime),
+            page: String(p)
+          });
+          if (genreParam) params.set("with_genres", genreParam);
+          if (withoutParam) params.set("without_genres", withoutParam);
+
+          const discoverUrl = `${TMDB_PROXY_URL}?${params.toString()}`;
+          const response = await fetch(discoverUrl);
+          if (!response.ok) throw new Error("Error en Worker TMDB");
+          const data = await response.json();
+
+          const batch = (data.results || []).filter(item => movieMatchesTmdbFilters(item, cfg));
+          validPool = validPool.concat(batch);
+
+          if (validPool.length >= 6) break;
+        }
+
+        const hasActiveTagFilters = cfg.gArr.length > 0 || cfg.sArr.length > 0;
+
+        if (validPool.length === 0) {
+          if (hasActiveTagFilters) {
+            showNoMatchesState();
+            return;
+          }
+          throw new Error("Sin resultados");
+        }
+
+        const filteredHistoryPool = validPool.length > 1 && currentMovie
+          ? validPool.filter(m => `tmdb_${m.id}` !== String(currentMovie.id))
+          : validPool;
+
+        const pick = filteredHistoryPool[Math.floor(Math.random() * filteredHistoryPool.length)];
         const provRes = await fetch(`${TMDB_PROXY_URL}?endpoint=providers&movieId=${encodeURIComponent(pick.id)}`);
         const provData = provRes.ok ? await provRes.json() : {};
         const mx = provData.results?.MX || {};
@@ -1737,6 +1951,7 @@
         (mx.ads || []).forEach(p => platforms.push(`${p.provider_name} (Gratis)`));
         (mx.flatrate || []).forEach(p => platforms.push(p.provider_name));
 
+        const activeLabels = [...cfg.gArr, ...cfg.sArr];
         const movieObj = {
           id: `tmdb_${pick.id}`,
           title: pick.title,
@@ -1744,7 +1959,7 @@
           isSpanish: pick.original_language === "es",
           director: "TMDB México",
           year: (pick.release_date || "2024").slice(0, 4),
-          genres: ["Catálogo TMDB MX"],
+          genres: activeLabels.length > 0 ? activeLabels : ["Catálogo TMDB MX"],
           subgenres: [],
           runtime: parseInt(maxRuntime, 10) > 120 ? 115 : parseInt(maxRuntime, 10),
           score: Math.round((pick.vote_average || 7.5) * 10),

@@ -216,7 +216,7 @@
         </div>
       </a>
 
-      <!-- Controles Derechos: Selector Adaptativo por Mes + Mi Lista + Config -->
+      <!-- Controles Derechos: Selector Adaptativo por Mes + Mi Lista -->
       <div class="flex items-center gap-1.5 sm:gap-2.5 ml-auto">
         <div class="relative flex items-center bg-[#131620] border hairline rounded-xl px-2.5 py-1.5 max-w-[180px] sm:max-w-[245px]">
           <i id="seasonHeaderIcon" class="ph ph-snowflake season-accent-text text-sm sm:text-base mr-1.5 flex-shrink-0"></i>
@@ -243,7 +243,7 @@
           <span id="watchlistBadge" class="px-1.5 py-0.5 text-[11px] font-semibold rounded-md bg-white/[0.07] text-gray-200">0</span>
         </button>
 
-        <button type="button" onclick="openTmdbModal()" title="Configurar fuente TMDB MX (Opcional)" class="p-2 sm:p-2.5 rounded-xl bg-[#131620] hover:bg-[#191D2B] border hairline text-gray-300 hover:text-white transition relative flex-shrink-0">
+        <button type="button" onclick="openTmdbModal()" title="Configurar fuente TMDB MX (Opcional)" class="hidden p-2 sm:p-2.5 rounded-xl bg-[#131620] hover:bg-[#191D2B] border hairline text-gray-300 hover:text-white transition relative flex-shrink-0">
           <i class="ph ph-gear text-base"></i>
           <span id="tmdbActiveDot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-champagneWarm"></span>
         </button>
@@ -872,30 +872,25 @@
     };
 
     const LOGO_CORNER_SVGS = {
-      // Enero: Estrella dorada de Año Nuevo
       0: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M16 2L19.4 11.2L29 12.2L21.6 18.5L23.8 28L16 22.8L8.2 28L10.4 18.5L3 12.2L12.6 11.2L16 2Z" fill="#F4C95D" stroke="#131620" stroke-width="1.5"/>
             <circle cx="16" cy="15.5" r="2.5" fill="#FFF7D6"/>
           </svg>`,
-      // Febrero: Corazón / Rosa romántica
       1: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M16 27.5C16 27.5 4.5 19.8 4.5 11.5C4.5 7.6 7.5 4.8 11.1 4.8C13.4 4.8 15.2 6 16 7.6C16.8 6 18.6 4.8 20.9 4.8C24.5 4.8 27.5 7.6 27.5 11.5C27.5 19.8 16 27.5 16 27.5Z" fill="#E14B6A" stroke="#131620" stroke-width="1.6"/>
             <path d="M10.5 9.5C9.5 10.3 9 11.5 9.2 12.8" stroke="#FFC2D1" stroke-width="1.8" stroke-linecap="round"/>
           </svg>`,
-      // Marzo: Flor de primavera / brote
       2: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="16" cy="9" r="4.5" fill="#F2B880"/><circle cx="22.5" cy="14" r="4.5" fill="#E5989B"/>
             <circle cx="20" cy="21.5" r="4.5" fill="#F2B880"/><circle cx="12" cy="21.5" r="4.5" fill="#E5989B"/>
             <circle cx="9.5" cy="14" r="4.5" fill="#F2B880"/>
             <circle cx="16" cy="15.5" r="3.8" fill="#FFF1B8" stroke="#131620" stroke-width="1.2"/>
           </svg>`,
-      // Abril: Cruz luminosa de reflexión / Semana Santa
       3: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect x="13.5" y="4" width="5" height="24" rx="2" fill="#E2B86B" stroke="#131620" stroke-width="1.4"/>
             <rect x="7" y="10.5" width="18" height="5" rx="2" fill="#E2B86B" stroke="#131620" stroke-width="1.4"/>
             <circle cx="16" cy="13" r="2" fill="#FFF8DC"/>
           </svg>`,
-      // Mayo: Flor primaveral / Día de las Madres
       4: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M16 4C18.5 8 18.5 12 16 15C13.5 12 13.5 8 16 4Z" fill="#FF8FA3"/>
             <path d="M27 15C23 17.5 19 17.5 16 15C19 12.5 23 12.5 27 15Z" fill="#FF8FA3"/>
@@ -903,23 +898,19 @@
             <path d="M5 15C9 12.5 13 12.5 16 15C13 17.5 9 17.5 5 15Z" fill="#FF8FA3"/>
             <circle cx="16" cy="15" r="3.5" fill="#FFD166" stroke="#131620" stroke-width="1.3"/>
           </svg>`,
-      // Junio: Sol de verano
       5: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="16" cy="16" r="7" fill="#F7B538" stroke="#131620" stroke-width="1.5"/>
             <path d="M16 3V6M16 26V29M3 16H6M26 16H29M6.8 6.8L9 9M23 23L25.2 25.2M25.2 6.8L23 9M9 23L6.8 25.2" stroke="#F7B538" stroke-width="2.2" stroke-linecap="round"/>
           </svg>`,
-      // Julio: Palomitas de cine de verano
       6: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="12" cy="10" r="3.5" fill="#FFF3B0"/><circle cx="16" cy="8.5" r="4" fill="#FFE66D"/><circle cx="20" cy="10.5" r="3.5" fill="#FFF3B0"/>
             <path d="M9 12H23L21 27H11L9 12Z" fill="#D64045" stroke="#131620" stroke-width="1.4"/>
             <path d="M13 12L13.7 27M19 12L18.3 27" stroke="#FFFFFF" stroke-width="2"/>
           </svg>`,
-      // Agosto: Destello de cine de culto
       7: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M16 3L18.8 13.2L29 16L18.8 18.8L16 29L13.2 18.8L3 16L13.2 13.2L16 3Z" fill="#A594F9" stroke="#131620" stroke-width="1.5"/>
             <circle cx="16" cy="16" r="2.2" fill="#FFFFFF"/>
           </svg>`,
-      // Septiembre: Bandera Mexicana Tricolor
       8: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g transform="rotate(10 16 16)">
               <rect x="4" y="6" width="24" height="17" rx="3" fill="#FFFFFF" stroke="#131620" stroke-width="1.6"/>
@@ -929,7 +920,6 @@
               <path d="M14.2 16.5C15 17.3 17 17.3 17.8 16.5" stroke="#006847" stroke-width="1.2" stroke-linecap="round"/>
             </g>
           </svg>`,
-      // Octubre: Calabaza de Halloween
       9: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M16 7C16 5 17.5 3.5 19.5 3.5" stroke="#5BB98C" stroke-width="2.2" stroke-linecap="round"/>
             <ellipse cx="16" cy="18" rx="11" ry="8.5" fill="#E87A3D" stroke="#131620" stroke-width="1.5"/>
@@ -937,13 +927,11 @@
             <path d="M11.5 15.5L13.5 14L14.5 16H11.5Z" fill="#131620"/>
             <path d="M20.5 15.5L18.5 14L17.5 16H20.5Z" fill="#131620"/>
           </svg>`,
-      // Noviembre: Flor de Cempasúchil mexicana
       10: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="16" cy="16" r="10.5" fill="#F28500" stroke="#131620" stroke-width="1.5"/>
             <circle cx="16" cy="16" r="7.2" fill="#FF9F1C" stroke="#D96B00" stroke-width="1.3" stroke-dasharray="2.5 2"/>
             <circle cx="16" cy="16" r="3.6" fill="#FFBF00"/>
           </svg>`,
-      // Diciembre: Ramita y flor roja de Nochebuena
       11: `<svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M17 17C10 11 5 12 4 16C8 19 12 19 17 17Z" fill="#2D8A57" stroke="#131620" stroke-width="1.2"/>
             <path d="M17 17C24 11 29 12 30 16C26 19 22 19 17 17Z" fill="#2D8A57" stroke="#131620" stroke-width="1.2"/>
@@ -961,7 +949,6 @@
     // 3. CATÁLOGO DE 120 PELÍCULAS DISPONIBLES EN MÉXICO (CON TÍTULO ORIGINAL)
     // =========================================================================
     const MOVIES_CATALOG = [
-      // --- NAVIDEÑAS / DECEMBRINAS (16) ---
       { id: 1, title: "Mi Pobre Angelito", originalTitle: "Home Alone", isSpanish: false, year: 1990, decade: "90s", runtime: 103, score: 86, director: "Chris Columbus", genres: ["Comedia", "Familiar"], subgenres: ["Navideñas / Decembrinas", "Clásicos de Culto"], platforms: ["Disney+"], colors: ["#3A1E24", "#182825"], synopsis: "Un niño de ocho años debe defender su casa en Chicago de dos torpes ladrones después de que su familia lo olvida accidentalmente al irse de vacaciones de Navidad." },
       { id: 2, title: "Mi Pobre Angelito 2: Perdido en Nueva York", originalTitle: "Home Alone 2: Lost in New York", isSpanish: false, year: 1992, decade: "90s", runtime: 120, score: 81, director: "Chris Columbus", genres: ["Comedia", "Familiar", "Aventura"], subgenres: ["Navideñas / Decembrinas"], platforms: ["Disney+"], colors: ["#2C2137", "#19262E"], synopsis: "Kevin aborda por error el avión equivocado y termina solo en la ciudad de Nueva York durante las fiestas decembrinas, reencontrándose con los bandidos mojados." },
       { id: 3, title: "El Expreso Polar", originalTitle: "The Polar Express", isSpanish: false, year: 2004, decade: "2000s", runtime: 100, score: 83, director: "Robert Zemeckis", genres: ["Animación", "Aventura", "Familiar", "Fantasía"], subgenres: ["Navideñas / Decembrinas"], platforms: ["Max", "Prime Video"], colors: ["#1B2A4A", "#121726"], synopsis: "En Nochebuena, un niño que duda de la existencia de Santa Claus aborda un misterioso tren mágico con destino al Polo Norte." },
@@ -978,8 +965,6 @@
       { id: 14, title: "Los Fantasmas de Scrooge", originalTitle: "A Christmas Carol", isSpanish: false, year: 2009, decade: "2000s", runtime: 96, score: 79, director: "Robert Zemeckis", genres: ["Animación", "Drama", "Familiar", "Fantasía"], subgenres: ["Navideñas / Decembrinas"], platforms: ["Disney+"], colors: ["#22293A", "#12151E"], synopsis: "El avaro Ebenezer Scrooge recibe la visita de tres espíritus navideños que lo obligan a enfrentar su pasado, presente y futuro." },
       { id: 15, title: "Operación Regalo", originalTitle: "Arthur Christmas", isSpanish: false, year: 2011, decade: "2010s", runtime: 97, score: 88, director: "Sarah Smith", genres: ["Animación", "Comedia", "Familiar"], subgenres: ["Navideñas / Decembrinas"], platforms: ["Max", "Prime Video"], colors: ["#3A1F26", "#162624"], synopsis: "Cuando la operación ultra tecnológica de Santa olvida entregar un solo regalo, su hijo menor emprende una misión contrarreloj antes del amanecer." },
       { id: 16, title: "Una Navidad de Locos", originalTitle: "Christmas with the Kranks", isSpanish: false, year: 2004, decade: "2000s", runtime: 99, score: 74, director: "Joe Roth", genres: ["Comedia", "Familiar"], subgenres: ["Navideñas / Decembrinas"], platforms: ["ViX", "Netflix"], colors: ["#24382B", "#1A1E29"], synopsis: "Un matrimonio decide saltarse la Navidad para irse de crucero, pero cuando su hija anuncia que volverá a casa deberán organizar la fiesta en horas." },
-
-      // --- RELIGIOSAS / FE Y MILAGROS (14) ---
       { id: 17, title: "La Pasión de Cristo", originalTitle: "The Passion of the Christ", isSpanish: false, year: 2004, decade: "2000s", runtime: 127, score: 88, director: "Mel Gibson", genres: ["Religiosas / Fe y Milagros", "Drama", "Histórica"], subgenres: ["Bíblica / Épica"], platforms: ["ViX", "Star+ / Disney+", "Prime Video"], colors: ["#3B261D", "#161316"], synopsis: "Retrato conmovedor de las últimas doce horas en la vida de Jesús de Nazaret, desde la oración en el huerto de Getsemaní hasta la crucifixión." },
       { id: 18, title: "El Príncipe de Egipto", originalTitle: "The Prince of Egypt", isSpanish: false, year: 1998, decade: "90s", runtime: 99, score: 93, director: "Brenda Chapman, Steve Hickner", genres: ["Animación", "Religiosas / Fe y Milagros", "Musical", "Drama"], subgenres: ["Bíblica / Épica", "Familiar"], platforms: ["Prime Video", "Netflix"], colors: ["#422D1C", "#191B26"], synopsis: "La historia épica de Moisés, criado como príncipe de Egipto junto a su hermano Ramsés hasta descubrir su verdadero destino como libertador." },
       { id: 19, title: "Ben-Hur", originalTitle: "Ben-Hur", isSpanish: false, year: 1959, decade: "PRE70", runtime: 212, score: 94, director: "William Wyler", genres: ["Histórica", "Aventura", "Drama", "Religiosas / Fe y Milagros"], subgenres: ["Bíblica / Épica", "Clásicos de Culto"], platforms: ["Max", "Prime Video"], colors: ["#3D2D1E", "#171822"], synopsis: "Un príncipe judío traicionado por su amigo romano sobrevive a la esclavitud en galeras y busca justicia en la Judea del siglo I." },
@@ -994,8 +979,6 @@
       { id: 28, title: "Marcelino Pan y Vino", originalTitle: "Marcelino pan y vino", isSpanish: true, year: 1955, decade: "PRE70", runtime: 91, score: 90, director: "Ladislao Vajda", genres: ["Religiosas / Fe y Milagros", "Drama", "Familiar"], subgenres: ["Clásicos de Culto"], platforms: ["ViX", "Pluto TV"], colors: ["#332B24", "#171820"], synopsis: "Un niño huérfano criado por frailes franciscanos en un convento comparte su pan y vino con una imagen de Cristo en el desván." },
       { id: 29, title: "Resucitado", originalTitle: "Risen", isSpanish: false, year: 2016, decade: "2010s", runtime: 107, score: 81, director: "Kevin Reynolds", genres: ["Religiosas / Fe y Milagros", "Drama", "Misterio", "Histórica"], subgenres: ["Bíblica / Épica"], platforms: ["Netflix", "Prime Video"], colors: ["#3A2B20", "#181922"], synopsis: "Un tribuno militar romano escéptico recibe la orden de Poncio Pilato de investigar la desaparición del cuerpo de Jesús de Nazaret." },
       { id: 30, title: "Un Lugar en el Cielo (Si Solo Pudiera Imaginar)", originalTitle: "I Can Only Imagine", isSpanish: false, year: 2018, decade: "2010s", runtime: 110, score: 86, director: "Jon Erwin, Andrew Erwin", genres: ["Religiosas / Fe y Milagros", "Drama", "Biografía", "Musical"], subgenres: ["Basada en Hechos Reales", "Fe y Superación", "Conciertos y Música"], platforms: ["ViX", "Prime Video"], colors: ["#263244", "#151822"], synopsis: "La historia real detrás de la famosa canción de esperanza y perdón compuesta por Bart Millard tras reconciliarse con su padre." },
-
-      // --- CINE MEXICANO Y DE ORO (18) ---
       { id: 31, title: "Macario", originalTitle: "Macario", isSpanish: true, year: 1960, decade: "PRE70", runtime: 91, score: 96, director: "Roberto Gavaldón", genres: ["Cine Mexicano", "Cine de Oro", "Drama", "Fantasía"], subgenres: ["Día de Muertos", "Clásicos de Culto"], platforms: ["ViX", "Claro Video"], colors: ["#2B2623", "#14161D"], synopsis: "En la víspera del Día de Muertos, un humilde leñador mexicano que sueña con comerse un guajolote entero recibe la visita de Dios, el Diablo y la Muerte." },
       { id: 32, title: "Ahí Está el Detalle", originalTitle: "Ahí está el detalle", isSpanish: true, year: 1940, decade: "PRE70", runtime: 112, score: 93, director: "Juan Bustillo Oro", genres: ["Cine Mexicano", "Cine de Oro", "Comedia", "Crimen"], subgenres: ["Comedia Mexicana", "Juicios / Legal", "Clásicos de Culto"], platforms: ["ViX", "Pluto TV", "Claro Video"], colors: ["#2D2A24", "#15171F"], synopsis: "Un malentendido entre un perro rabioso y una herencia desata uno de los juicios más hilarantes de la Época de Oro protagonizado por Cantinflas." },
       { id: 33, title: "Nosotros los Pobres", originalTitle: "Nosotros los pobres", isSpanish: true, year: 1948, decade: "PRE70", runtime: 125, score: 94, director: "Ismael Rodríguez", genres: ["Cine Mexicano", "Cine de Oro", "Drama", "Musical"], subgenres: ["Drama Familiar", "Clásicos de Culto"], platforms: ["ViX", "Prime Video"], colors: ["#2C2725", "#14161E"], synopsis: "Pepe el Toro y los habitantes de una vecindad de la Ciudad de México enfrentan injusticias y tragedias unidos por la solidaridad." },
@@ -1014,8 +997,6 @@
       { id: 46, title: "El Callejón de los Milagros", originalTitle: "El callejón de los milagros", isSpanish: true, year: 1995, decade: "90s", runtime: 140, score: 90, director: "Jorge Fons", genres: ["Cine Mexicano", "Drama", "Romance"], subgenres: ["Drama Familiar", "Clásicos de Culto"], platforms: ["ViX", "Prime Video"], colors: ["#332428", "#151720"], synopsis: "Adaptación de la novela de Naguib Mahfuz ambientada en el Centro Histórico de la Ciudad de México narrada desde cuatro perspectivas." },
       { id: 47, title: "La Leyenda de la Nahuala", originalTitle: "La leyenda de la Nahuala", isSpanish: true, year: 2007, decade: "2000s", runtime: 84, score: 82, director: "Ricardo Arnaiz", genres: ["Cine Mexicano", "Animación", "Aventura", "Familiar"], subgenres: ["Día de Muertos", "Fantasmas / Paranormal"], platforms: ["ViX", "Prime Video"], colors: ["#2C233D", "#151824"], synopsis: "En la Puebla de 1807, un niño asustadizo debe rescatar a su hermano mayor de una vieja casona embrujada en plena noche de Día de Muertos." },
       { id: 48, title: "Sueño en Otro Idioma", originalTitle: "Sueño en otro idioma", isSpanish: true, year: 2017, decade: "2010s", runtime: 103, score: 90, director: "Ernesto Contreras", genres: ["Cine Mexicano", "Drama", "Misterio"], subgenres: ["Cine Independiente"], platforms: ["ViX", "Prime Video"], colors: ["#1F352E", "#131720"], synopsis: "Un joven lingüista viaja a la selva veracruzana para grabar una lengua indígena milenaria, pero sus dos últimos hablantes llevan cincuenta años sin hablarse." },
-
-      // --- CIENCIA FICCIÓN Y FANTASÍA (16) ---
       { id: 49, title: "Interestelar", originalTitle: "Interstellar", isSpanish: false, year: 2014, decade: "2010s", runtime: 169, score: 96, director: "Christopher Nolan", genres: ["Ciencia Ficción", "Drama", "Aventura"], subgenres: ["Ópera Espacial", "Viajes en el Tiempo", "Drama Familiar"], platforms: ["Max", "Prime Video"], colors: ["#1E2B3D", "#11151F"], synopsis: "Un equipo de exploradores viaja a través de un agujero de gusano en el espacio para asegurar la supervivencia de la humanidad." },
       { id: 50, title: "El Origen", originalTitle: "Inception", isSpanish: false, year: 2010, decade: "2010s", runtime: 148, score: 95, director: "Christopher Nolan", genres: ["Ciencia Ficción", "Acción", "Suspenso / Thriller"], subgenres: ["Atracos / Robos Perfectos", "Drama Psicológico"], platforms: ["Max", "Prime Video"], colors: ["#1E2D3B", "#12151E"], synopsis: "Un ladrón que roba secretos corporativos infiltrándose en el subconsciente recibe el encargo inverso: implantar una idea en la mente de un heredero." },
       { id: 51, title: "Volver al Futuro", originalTitle: "Back to the Future", isSpanish: false, year: 1985, decade: "80s", runtime: 116, score: 95, director: "Robert Zemeckis", genres: ["Ciencia Ficción", "Aventura", "Comedia"], subgenres: ["Viajes en el Tiempo", "Clásicos de Culto"], platforms: ["Prime Video", "Netflix", "Apple TV+"], colors: ["#22324A", "#151824"], synopsis: "El adolescente Marty McFly viaja accidentalmente treinta años al pasado en un DeLorean modificado por su excéntrico amigo el Doc Brown." },
@@ -1032,8 +1013,6 @@
       { id: 62, title: "Misión Rescate", originalTitle: "The Martian", isSpanish: false, year: 2015, decade: "2010s", runtime: 144, score: 91, director: "Ridley Scott", genres: ["Ciencia Ficción", "Aventura", "Drama"], subgenres: ["Supervivencia Extrema", "Ópera Espacial"], platforms: ["Disney+"], colors: ["#3D261D", "#171822"], synopsis: "Dado por muerto tras una tormenta en Marte, un astronauta debe usar su ingenio científico para sobrevivir y enviar una señal a la Tierra." },
       { id: 63, title: "Eterno Resplandor de una Mente sin Recuerdos", originalTitle: "Eternal Sunshine of the Spotless Mind", isSpanish: false, year: 2004, decade: "2000s", runtime: 108, score: 94, director: "Michel Gondry", genres: ["Ciencia Ficción", "Romance", "Drama"], subgenres: ["Cine Independiente", "Drama Psicológico"], platforms: ["Prime Video", "Apple TV+"], colors: ["#223042", "#141721"], synopsis: "Tras una dolorosa ruptura, una pareja se somete a un procedimiento médico para borrar todos los recuerdos que tienen el uno del otro." },
       { id: 64, title: "Terminator 2: El Juicio Final", originalTitle: "Terminator 2: Judgment Day", isSpanish: false, year: 1991, decade: "90s", runtime: 137, score: 95, director: "James Cameron", genres: ["Ciencia Ficción", "Acción", "Suspenso / Thriller"], subgenres: ["Viajes en el Tiempo", "Inteligencia Artificial", "Clásicos de Culto"], platforms: ["Pluto TV", "Mercado Play", "Prime Video"], colors: ["#202C3D", "#12151E"], synopsis: "Un cyborg reprogramado es enviado desde el futuro para proteger al joven John Connor de un exterminador avanzado de metal líquido." },
-
-      // --- ACCIÓN, AVENTURA Y SUSPENSO (18) ---
       { id: 65, title: "Batman: El Caballero de la Noche", originalTitle: "The Dark Knight", isSpanish: false, year: 2008, decade: "2000s", runtime: 152, score: 97, director: "Christopher Nolan", genres: ["Acción", "Crimen", "Drama", "Suspenso / Thriller"], subgenres: ["Superhéroes", "Policiaca"], platforms: ["Max", "Prime Video"], colors: ["#1D2533", "#11131A"], synopsis: "Batman, el teniente Gordon y el fiscal Harvey Dent unen fuerzas en Ciudad Gótica, pero el caos desatado por el Joker pone a prueba sus límites." },
       { id: 66, title: "Top Gun: Maverick", originalTitle: "Top Gun: Maverick", isSpanish: false, year: 2022, decade: "2020s", runtime: 130, score: 93, director: "Joseph Kosinski", genres: ["Acción", "Drama"], subgenres: ["Supervivencia Extrema"], platforms: ["Paramount+", "Netflix", "Mercado Play"], colors: ["#263142", "#141720"], synopsis: "Tras más de treinta años de servicio como aviador naval, Pete 'Maverick' Mitchell entrena a un grupo de graduados para una misión imposible." },
       { id: 67, title: "Mad Max: Furia en el Camino", originalTitle: "Mad Max: Fury Road", isSpanish: false, year: 2015, decade: "2010s", runtime: 120, score: 95, director: "George Miller", genres: ["Acción", "Aventura", "Ciencia Ficción"], subgenres: ["Posapocalíptica", "Supervivencia Extrema"], platforms: ["Max", "Prime Video"], colors: ["#3E281B", "#16171F"], synopsis: "En un páramo desértico posapocalíptico, Max se une a la emperatriz Furiosa para huir de un tirano en una persecución implacable." },
@@ -1052,8 +1031,6 @@
       { id: 80, title: "Parque Jurásico", originalTitle: "Jurassic Park", isSpanish: false, year: 1993, decade: "90s", runtime: 127, score: 94, director: "Steven Spielberg", genres: ["Aventura", "Ciencia Ficción", "Suspenso / Thriller"], subgenres: ["Supervivencia Extrema", "Clásicos de Culto"], platforms: ["Prime Video", "Netflix", "Max"], colors: ["#1F3528", "#141820"], synopsis: "Un multimillonario invita a un grupo de científicos a recorrer un parque temático en una isla poblada por dinosaurios clonados." },
       { id: 81, title: "Indiana Jones: En Busca del Arca Perdida", originalTitle: "Raiders of the Lost Ark", isSpanish: false, year: 1981, decade: "80s", runtime: 115, score: 94, director: "Steven Spielberg", genres: ["Aventura", "Acción"], subgenres: ["Clásicos de Culto"], platforms: ["Disney+", "Paramount+"], colors: ["#3A2B1D", "#161820"], synopsis: "En 1936, el arqueólogo Indiana Jones es contratado por el gobierno para encontrar el Arca de la Alianza antes que las fuerzas nazis." },
       { id: 82, title: "1917", originalTitle: "1917", isSpanish: false, year: 2019, decade: "2010s", runtime: 119, score: 92, director: "Sam Mendes", genres: ["Bélico / Guerra", "Drama", "Acción", "Histórica"], subgenres: ["Supervivencia Extrema"], platforms: ["Prime Video", "Netflix"], colors: ["#282C26", "#13161B"], synopsis: "En el apogeo de la Primera Guerra Mundial, dos jóvenes soldados británicos reciben la misión de cruzar territorio enemigo para entregar un mensaje vital." },
-
-      // --- ANIMACIÓN Y FAMILIAR (14) ---
       { id: 83, title: "Coco", originalTitle: "Coco", isSpanish: false, year: 2017, decade: "2010s", runtime: 105, score: 95, director: "Lee Unkrich, Adrián Molina", genres: ["Animación", "Familiar", "Fantasía", "Musical"], subgenres: ["Día de Muertos", "Drama Familiar"], platforms: ["Disney+"], colors: ["#3B243D", "#191B29"], synopsis: "A pesar de la prohibición musical de su familia, el joven Miguel sueña con convertirse en músico y se adentra en la colorida Tierra de los Muertos." },
       { id: 84, title: "El Libro de la Vida", originalTitle: "The Book of Life", isSpanish: false, year: 2014, decade: "2010s", runtime: 95, score: 87, director: "Jorge R. Gutiérrez", genres: ["Animación", "Aventura", "Familiar", "Fantasía", "Romance"], subgenres: ["Día de Muertos", "Musical"], platforms: ["Disney+"], colors: ["#3D222B", "#1A1826"], synopsis: "Manolo, un joven torero con corazón de músico, emprende un viaje mágico por tres mundos fantásticos en el marco del Día de Muertos." },
       { id: 85, title: "Spider-Man: Un Nuevo Universo", originalTitle: "Spider-Man: Into the Spider-Verse", isSpanish: false, year: 2018, decade: "2010s", runtime: 117, score: 96, director: "Bob Persichetti, Peter Ramsey", genres: ["Animación", "Acción", "Aventura", "Ciencia Ficción"], subgenres: ["Superhéroes", "Coming-of-Age / Juventud"], platforms: ["Disney+", "Netflix"], colors: ["#331F36", "#161B29"], synopsis: "El adolescente Miles Morales se convierte en el nuevo Spider-Man de su realidad y debe unirse a héroes arácnidos de otras dimensiones." },
@@ -1068,8 +1045,6 @@
       { id: 94, title: "Paddington 2", originalTitle: "Paddington 2", isSpanish: false, year: 2017, decade: "2010s", runtime: 103, score: 96, director: "Paul King", genres: ["Comedia", "Familiar", "Aventura"], subgenres: ["Drama Familiar"], platforms: ["Netflix", "Prime Video"], colors: ["#243145", "#171822"], synopsis: "El encantador oso Paddington realiza diversos trabajos para comprar un libro antiguo para su tía Lucy, hasta que el ejemplar es robado." },
       { id: 95, title: "El Cadáver de la Novia", originalTitle: "Corpse Bride", isSpanish: false, year: 2005, decade: "2000s", runtime: 77, score: 88, director: "Tim Burton, Mike Johnson", genres: ["Animación", "Fantasía", "Romance", "Musical"], subgenres: ["Día de Muertos", "Halloween / Brujas"], platforms: ["Max", "Prime Video"], colors: ["#202A3B", "#13151E"], synopsis: "Un tímido novio practica sus votos matrimoniales en un bosque sombrío y despierta accidentalmente a una novia fallecida." },
       { id: 96, title: "Coraline y la Puerta Secreta", originalTitle: "Coraline", isSpanish: false, year: 2009, decade: "2000s", runtime: 100, score: 91, director: "Henry Selick", genres: ["Animación", "Fantasía", "Misterio", "Familiar"], subgenres: ["Halloween / Brujas", "Sobrenatural"], platforms: ["Prime Video", "Apple TV+"], colors: ["#242640", "#13141E"], synopsis: "Una niña curiosa descubre una puerta secreta en su nueva casa que conduce a una versión aparentemente perfecta pero siniestra de su vida." },
-
-      // --- TERROR, MISTERIO Y SOBRENATURAL (12) ---
       { id: 97, title: "El Conjuro", originalTitle: "The Conjuring", isSpanish: false, year: 2013, decade: "2010s", runtime: 112, score: 89, director: "James Wan", genres: ["Terror", "Misterio", "Suspenso / Thriller"], subgenres: ["Fantasmas / Paranormal", "Basada en Hechos Reales", "Sobrenatural"], platforms: ["Max", "Netflix"], colors: ["#26242E", "#121318"], synopsis: "Los investigadores paranormales Ed y Lorraine Warren acuden a ayudar a una familia aterrorizada por una presencia oscura en su granja." },
       { id: 98, title: "¡Huye!", originalTitle: "Get Out", isSpanish: false, year: 2017, decade: "2010s", runtime: 104, score: 94, director: "Jordan Peele", genres: ["Terror", "Misterio", "Suspenso / Thriller"], subgenres: ["Terror Psicológico"], platforms: ["Netflix", "Prime Video"], colors: ["#1E2B33", "#12141A"], synopsis: "Un joven fotógrafo descubre una inquietante verdad cuando visita la finca familiar de su novia durante un fin de semana." },
       { id: 99, title: "Un Lugar en Silencio", originalTitle: "A Quiet Place", isSpanish: false, year: 2018, decade: "2010s", runtime: 90, score: 91, director: "John Krasinski", genres: ["Terror", "Ciencia Ficción", "Suspenso / Thriller", "Drama"], subgenres: ["Supervivencia Extrema", "Posapocalíptica"], platforms: ["Paramount+", "Netflix", "Mercado Play"], colors: ["#242B2D", "#121519"], synopsis: "En un mundo invadido por criaturas ciegas con un oído ultrasensible, una familia debe vivir en absoluto silencio para sobrevivir." },
@@ -1082,8 +1057,6 @@
       { id: 106, title: "Los Otros", originalTitle: "The Others", isSpanish: false, year: 2001, decade: "2000s", runtime: 104, score: 89, director: "Alejandro Amenábar", genres: ["Terror", "Misterio", "Suspenso / Thriller"], subgenres: ["Fantasmas / Paranormal", "Terror Psicológico"], platforms: ["Prime Video", "Mercado Play"], colors: ["#262933", "#13151B"], synopsis: "En una mansión aislada y cubierta de niebla tras la Segunda Guerra Mundial, una madre protege a sus dos hijos fotosensibles mientras sospecha que hay intrusos." },
       { id: 107, title: "El Orfanato", originalTitle: "El orfanato", isSpanish: true, year: 2007, decade: "2000s", runtime: 105, score: 89, director: "J. A. Bayona", genres: ["Terror", "Drama", "Misterio", "Suspenso / Thriller"], subgenres: ["Fantasmas / Paranormal", "Sobrenatural"], platforms: ["ViX", "Prime Video"], colors: ["#26292E", "#13151A"], synopsis: "Una mujer regresa con su familia al antiguo orfanato donde creció con la intención de reabrirlo, pero su hijo comienza a jugar con amigos invisibles." },
       { id: 108, title: "Abracadabra", originalTitle: "Hocus Pocus", isSpanish: false, year: 1993, decade: "90s", runtime: 96, score: 82, director: "Kenny Ortega", genres: ["Comedia", "Familiar", "Fantasía"], subgenres: ["Halloween / Brujas", "Clásicos de Culto"], platforms: ["Disney+"], colors: ["#2E223D", "#151622"], synopsis: "Tres hermanas brujas del siglo XVII son resucitadas accidentalmente en Salem durante la noche de Halloween por un adolescente recién llegado." },
-
-      // --- JOYAS GRATUITAS EN MÉXICO (ViX, PLUTO TV, CANELA.TV, TUBI, MERCADO PLAY) (12) ---
       { id: 109, title: "En Busca de la Felicidad", originalTitle: "The Pursuit of Happyness", isSpanish: false, year: 2006, decade: "2000s", runtime: 117, score: 91, director: "Gabriele Muccino", genres: ["Drama", "Biografía"], subgenres: ["Basada en Hechos Reales", "Fe y Superación", "Drama Familiar"], platforms: ["Mercado Play", "Netflix", "ViX"], colors: ["#263442", "#141720"], synopsis: "Un padre soltero lucha contra la adversidad y la falta de hogar en San Francisco mientras realiza una pasantía no remunerada para cambiar su destino." },
       { id: 110, title: "Mente Indomable", originalTitle: "Good Will Hunting", isSpanish: false, year: 1997, decade: "90s", runtime: 126, score: 94, director: "Gus Van Sant", genres: ["Drama", "Romance"], subgenres: ["Coming-of-Age / Juventud", "Amistad y Camaradería"], platforms: ["Mercado Play", "Pluto TV", "Prime Video"], colors: ["#2A2E3B", "#14161E"], synopsis: "Un joven conserje del MIT con un intelecto matemático prodigioso necesita la ayuda de un psicólogo para encontrar rumbo en su vida." },
       { id: 111, title: "El Show de Truman", originalTitle: "The Truman Show", isSpanish: false, year: 1998, decade: "90s", runtime: 103, score: 94, director: "Peter Weir", genres: ["Drama", "Comedia", "Ciencia Ficción"], subgenres: ["Parodia / Sátira", "Clásicos de Culto"], platforms: ["Mercado Play", "Paramount+", "Pluto TV"], colors: ["#223547", "#141822"], synopsis: "Un hombre amable lleva una vida aparentemente idílica sin saber que toda su ciudad es un gigantesco estudio de televisión transmitido las 24 horas." },
@@ -1597,7 +1570,7 @@
       const icon = document.getElementById("spinMainIcon");
       const shell = document.getElementById("resultCardShell");
 
-      if (tmdbApiKey && tmdbApiKey.trim().length > 12) {
+      if (TMDB_PROXY_URL) {
         await fetchRandomFromTmdb();
         return;
       }
@@ -1732,8 +1705,10 @@
     }
 
     // =========================================================================
-    // 12. INTEGRACIÓN OPCIONAL CON TMDB EN VIVO (REGIÓN MX)
+    // 12. INTEGRACIÓN FIJA CON TMDB VÍA CLOUDFLARE WORKER (REGIÓN MX)
     // =========================================================================
+    const TMDB_PROXY_URL = "https://que-ver-hoy-tmdb.joshy81.workers.dev";
+
     async function fetchRandomFromTmdb() {
       const btn = document.getElementById("spinMainBtn");
       const icon = document.getElementById("spinMainIcon");
@@ -1745,16 +1720,16 @@
         const maxRuntime = document.getElementById("maxRuntimeSlider").value;
         const page = Math.floor(Math.random() * 5) + 1;
 
-        const url = `https://api.themoviedb.org/3/discover/movie?api_key=${encodeURIComponent(tmdbApiKey)}&language=es-MX&watch_region=MX&sort_by=popularity.desc&vote_average.gte=${minVote}&with_runtime.lte=${maxRuntime}&page=${page}`;
-        const response = await fetch(url);
-        if (!response.ok) throw new Error("API Key inválida");
+        const discoverUrl = `${TMDB_PROXY_URL}?endpoint=discover&minVote=${encodeURIComponent(minVote)}&maxRuntime=${encodeURIComponent(maxRuntime)}&page=${page}`;
+        const response = await fetch(discoverUrl);
+        if (!response.ok) throw new Error("Error en Worker TMDB");
         const data = await response.json();
 
         if (!data.results || data.results.length === 0) throw new Error("Sin resultados");
 
         const pick = data.results[Math.floor(Math.random() * data.results.length)];
-        const provRes = await fetch(`https://api.themoviedb.org/3/movie/${pick.id}/watch/providers?api_key=${encodeURIComponent(tmdbApiKey)}`);
-        const provData = await provRes.json();
+        const provRes = await fetch(`${TMDB_PROXY_URL}?endpoint=providers&movieId=${encodeURIComponent(pick.id)}`);
+        const provData = provRes.ok ? await provRes.json() : {};
         const mx = provData.results?.MX || {};
 
         const platforms = [];
@@ -1785,10 +1760,23 @@
         await renderMovieResult(movieObj);
         recordSessionHistory(movieObj);
       } catch (e) {
-        showToast("Usando base curada local");
-        tmdbApiKey = "";
-        updateTmdbDot();
-        spinRandomMovie();
+        const candidates = getFilteredMovies();
+        document.getElementById("emptyStateView").classList.add("hidden");
+
+        if (candidates.length === 0) {
+          document.getElementById("movieResultView").classList.add("hidden");
+          document.getElementById("emptyResultView").classList.remove("hidden");
+        } else {
+          document.getElementById("emptyResultView").classList.add("hidden");
+          const pool = candidates.length > 1 && currentMovie
+            ? candidates.filter(m => m.id !== currentMovie.id)
+            : candidates;
+          const picked = pool[Math.floor(Math.random() * pool.length)];
+          currentMovie = picked;
+          document.getElementById("movieResultView").classList.remove("hidden");
+          await renderMovieResult(picked);
+          recordSessionHistory(picked);
+        }
       } finally {
         btn.disabled = false;
         icon.classList.remove("animate-spin");

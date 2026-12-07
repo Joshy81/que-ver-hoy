@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Ícono para pestaña de navegador (PC y móvil) -->
+  <link rel="icon" type="image/png" href="./icon.png">
+
+  <!-- Ícono para acceso directo en pantalla de inicio (iOS y Android) -->
+  <link rel="apple-touch-icon" href="./icon.png">
+
+  <title>Qué Ver Hoy - Película Aleatoria | Joshy Ediciones</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            bgDeep: '#0C0E14',
+            cardSurface: '#131620',
+            cardElevated: '#191D2B',
+            sageFree: '#5BB98C',
+            champagneWarm: '#E2B86B'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --season-accent: #5BB98C;
+      --season-accent-soft: rgba(91, 185, 140, 0.14);
+      --season-accent-border: rgba(91, 185, 140, 0.34);
+      --season-secondary: #E2B86B;
+      --season-glow-1: rgba(91, 185, 140, 0.09);
+      --season-glow-2: rgba(226, 184, 107, 0.06);
+    }
+
+    body {
+      background-color: #0C0E14;
+      background-image:
+        radial-gradient(ellipse 75% 45% at 15% -5%, var(--season-glow-1) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 45% at 88% 12%, var(--season-glow-2) 0%, transparent 60%);
+      color: #F3F4F6;
+      min-height: 100vh;
+      transition: background-image 0.45s ease;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    .editorial-card {
+      background-color: #131620;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.65);
+    }
+
+    .hairline {
+      border-color: rgba(255, 255, 255, 0.07);
+    }
+
+    .season-accent-text {
+      color: var(--season-accent);
+    }
+
+    .season-accent-bg {
+      background-color: var(--season-accent);
+      color: #0B0D12;
+    }
+
+    .season-accent-pill {
+      background-color: var(--season-accent-soft);
+      border-color: var(--season-accent-border);
+      color: var(--season-accent);
+    }
+
+    /* Sliders minimalistas */
+    input[type="range"].minimal-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"].minimal-slider::-webkit-slider-runnable-track {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    input[type="range"].minimal-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 17px;
+      width: 17px;
+      border-radius: 50%;
+      background-color: var(--season-accent);
+      border: 3px solid #131620;
+      margin-top: -6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].minimal-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Dropdown flotante */
+    .dropdown-panel {
+      background-color: #161A26;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 22px 45px -10px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Anillo SVG de calificación */
+    .score-ring-circle {
+      transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-card-reveal {
+      animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .spinning-card {
+      opacity: 0.65;
+      transform: scale(0.99);
+      transition: all 0.2s ease;
+    }
+
+    @keyframes posterShimmer {
+      0% { opacity: 0.55; }
+      50% { opacity: 1; }
+      100% { opacity: 0.55; }
+    }
+
+    .poster-loading-pulse {
+      animation: posterShimmer 1.6s infinite ease-in-out;
+    }
+
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-white/20 selection:text-white">
+
+  <!-- ======================================================================= -->
+  <!-- BARRA SUPERIOR CON SELLO "JOSHY EDICIONES" Y ADORNO ESTACIONAL          -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-[#0C0E14]/90 backdrop-blur-xl border-b hairline">
+    <div class="max-w-[1340px] mx-auto px-4 sm:px-8 py-3 sm:h-24 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
+      <!-- Logotipo "Joshy Ediciones" con adorno dinámico en esquina + Título -->
+      <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-3 sm:gap-4 group focus:outline-none min-w-0">
+        <!-- Emblema Oficial Joshy Ediciones -->
+        <div class="relative w-[56px] h-[56px] sm:w-[62px] sm:h-[62px] rounded-2xl bg-gradient-to-b from-[#1A1F2E] to-[#11141D] border border-white/15 flex items-center justify-center shadow-[0_8px_22px_rgba(0,0,0,0.55)] transition-transform duration-300 group-hover:scale-105 flex-shrink-0">
+          <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="58" height="58" rx="13" stroke="var(--season-accent)" stroke-width="1.5" stroke-opacity="0.55" />
+            <rect x="11" y="7" width="4" height="2.5" rx="1" fill="var(--season-accent)" fill-opacity="0.65" />
+            <rect x="20" y="7" width="4" height="2.5" rx="1" fill="var(--season-accent)" fill-opacity="0.65" />
+            <rect x="29" y="7" width="4" height="2.5" rx="1" fill="var(--season-accent)" fill-opacity="0.65" />
+            <rect x="38" y="7" width="4" height="2.5" rx="1" fill="var(--season-accent)" fill-opacity="0.65" />
+            <rect x="47" y="7" width="4" height="2.5" rx="1" fill="var(--season-accent)" fill-opacity="0.65" />
+            <text x="32" y="34" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="20" letter-spacing="-0.8">JE</text>
+            <line x1="10" y1="40" x2="54" y2="40" stroke="var(--season-accent)" stroke-width="1" stroke-opacity="0.4" />
+            <text x="32" y="48.5" text-anchor="middle" fill="var(--season-accent)" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="5.8" letter-spacing="0.9">JOSHY</text>
+            <text x="32" y="55.5" text-anchor="middle" fill="#E5E7EB" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="5.3" letter-spacing="0.8">EDICIONES</text>
+          </svg>
+
+          <!-- Adorno Estacional Dinámico en Esquina Superior Derecha -->
+          <div id="brandSeasonalOrnament" class="absolute -top-2.5 -right-2.5 w-7 h-7 sm:w-8 sm:h-8 pointer-events-none drop-shadow-[0_3px_6px_rgba(0,0,0,0.75)] transition-transform duration-300 group-hover:rotate-6"></div>
+        </div>
+
+        <!-- Título: Qué Ver Hoy — Película Aleatoria -->
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span class="font-display font-extrabold text-base sm:text-xl tracking-tight text-white leading-tight">
+              Qué Ver Hoy
+            </span>
+            <span class="font-display font-semibold text-xs sm:text-base season-accent-text leading-tight">
+              &mdash; Película Aleatoria
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5 truncate">
+            Por <span class="text-gray-200 font-medium">Joshy Ediciones</span> &bull; Streaming en México
+          </p>
+        </div>
+      </a>
+
+      <!-- Controles Derechos: Selector Adaptativo por Mes + Mi Lista + Config -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 ml-auto">
+        <div class="relative flex items-center bg-[#131620] border hairline rounded-xl px-2.5 py-1.5 max-w-[180px] sm:max-w-[245px]">
+          <i id="seasonHeaderIcon" class="ph ph-snowflake season-accent-text text-sm sm:text-base mr-1.5 flex-shrink-0"></i>
+          <label for="monthThemeSelect" class="sr-only">Tema mensual</label>
+          <select id="monthThemeSelect" class="w-full bg-transparent text-[11px] sm:text-xs font-medium text-gray-200 focus:outline-none cursor-pointer truncate pr-1">
+            <option value="0" class="bg-[#131620]">Enero • Nuevos Comienzos</option>
+            <option value="1" class="bg-[#131620]">Febrero • Romance</option>
+            <option value="2" class="bg-[#131620]">Marzo • Fe y Reflexión</option>
+            <option value="3" class="bg-[#131620]">Abril • Semana Santa</option>
+            <option value="4" class="bg-[#131620]">Mayo • Familia y Drama</option>
+            <option value="5" class="bg-[#131620]">Junio • Ciencia Ficción</option>
+            <option value="6" class="bg-[#131620]">Julio • Aventura y Acción</option>
+            <option value="7" class="bg-[#131620]">Agosto • Cine de Culto</option>
+            <option value="8" class="bg-[#131620]">Septiembre • Cine Mexicano</option>
+            <option value="9" class="bg-[#131620]">Octubre • Terror y Halloween</option>
+            <option value="10" class="bg-[#131620]">Noviembre • Día de Muertos</option>
+            <option value="11" class="bg-[#131620]">Diciembre • Navidad y Fin de Año</option>
+          </select>
+        </div>
+
+        <button type="button" onclick="toggleDrawer()" class="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 rounded-xl bg-[#131620] hover:bg-[#191D2B] border hairline text-xs sm:text-sm font-medium text-gray-200 transition flex-shrink-0">
+          <i class="ph ph-bookmark-simple season-accent-text text-base"></i>
+          <span class="hidden md:inline">Mi Lista</span>
+          <span id="watchlistBadge" class="px-1.5 py-0.5 text-[11px] font-semibold rounded-md bg-white/[0.07] text-gray-200">0</span>
+        </button>
+
+        <button type="button" onclick="openTmdbModal()" title="Configurar fuente TMDB MX (Opcional)" class="p-2 sm:p-2.5 rounded-xl bg-[#131620] hover:bg-[#191D2B] border hairline text-gray-300 hover:text-white transition relative flex-shrink-0">
+          <i class="ph ph-gear text-base"></i>
+          <span id="tmdbActiveDot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-champagneWarm"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- FRANJA ESTACIONAL ADAPTATIVA                                            -->
+  <!-- ======================================================================= -->
+  <div class="max-w-[1340px] mx-auto px-4 sm:px-8 pt-5 sm:pt-6">
+    <div class="editorial-card rounded-2xl px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span id="seasonBadgeIcon" class="w-9 h-9 rounded-xl season-accent-pill border flex items-center justify-center text-lg flex-shrink-0">
+          <i class="ph ph-snowflake"></i>
+        </span>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="seasonBannerTitle" class="font-display font-semibold text-xs sm:text-sm text-white">
+              Temporada de Diciembre: Especial Navidad y Fin de Año
+            </span>
+            <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/[0.05] text-gray-400">
+              Adaptativo
+            </span>
+          </div>
+          <p id="seasonBannerSubtitle" class="text-xs text-gray-400 mt-0.5">
+            Clásicos navideños, comedias decembrinas e historias familiares disponibles en México.
+          </p>
+        </div>
+      </div>
+
+      <button type="button" id="seasonQuickSpinBtn" onclick="triggerSeasonalQuickSpin()" class="w-full sm:w-auto px-4 py-2 rounded-xl season-accent-pill border text-xs font-semibold hover:brightness-110 transition flex items-center justify-center gap-2 whitespace-nowrap">
+        <i class="ph-bold ph-sparkle"></i>
+        <span id="seasonQuickBtnLabel">Sorteo Navideño y Fin de Año</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- CONTENEDOR PRINCIPAL DE DOS COLUMNAS                                    -->
+  <!-- ======================================================================= -->
+  <main class="max-w-[1340px] mx-auto px-4 sm:px-8 py-6 sm:py-7">
+    <div class="grid grid-cols-1 lg:grid-cols-[420px_1fr] gap-7 lg:gap-8 items-start">
+
+      <!-- =================================================================== -->
+      <!-- COLUMNA IZQUIERDA: FILTROS MULTI-SELECCIÓN                          -->
+      <!-- =================================================================== -->
+      <aside class="editorial-card rounded-3xl p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between pb-4 border-b hairline">
+          <div>
+            <h1 class="font-display font-bold text-base sm:text-lg text-white">
+              Filtros de Búsqueda
+            </h1>
+            <p class="text-xs text-gray-400 mt-0.5">
+              <span id="matchingCount" class="season-accent-text font-semibold">120</span> películas coinciden en México
+            </p>
+          </div>
+          <button type="button" onclick="resetAllFilters()" class="text-xs font-medium text-gray-400 hover:text-white px-2.5 py-1.5 rounded-lg hover:bg-white/[0.05] transition flex items-center gap-1.5">
+            <i class="ph ph-arrow-counter-clockwise"></i>
+            Limpiar
+          </button>
+        </div>
+
+        <!-- 1. MULTI-SELECT DROPDOWN: GÉNEROS PRINCIPALES (26) -->
+        <div class="relative" id="genresDropdownWrapper">
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-medium text-gray-300">
+              Géneros Principales <span class="text-gray-500">(26)</span>
+            </label>
+            <button type="button" onclick="clearSelection('genres')" class="text-[11px] text-gray-400 hover:text-white transition">
+              Todos
+            </button>
+          </div>
+
+          <button type="button" onclick="toggleDropdown('genres')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[#0C0E14] border hairline hover:border-white/20 text-left text-xs sm:text-sm transition">
+            <span id="genresDropdownSummary" class="text-gray-300 truncate pr-2">
+              Todos los géneros
+            </span>
+            <i class="ph ph-caret-down text-gray-400 flex-shrink-0"></i>
+          </button>
+
+          <div id="genresSelectedChips" class="hidden flex flex-wrap gap-1.5 mt-2"></div>
+
+          <div id="genresDropdownPanel" class="hidden dropdown-panel absolute left-0 right-0 mt-2 rounded-2xl p-3 z-30">
+            <div class="relative mb-2.5">
+              <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+              <input id="genresSearchInput" type="text" oninput="filterDropdownList('genres')" placeholder="Buscar género..." class="w-full bg-[#0C0E14] border hairline rounded-xl pl-8 pr-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-white/25" />
+            </div>
+            <div id="genresOptionsList" class="max-h-56 overflow-y-auto space-y-0.5 pr-1"></div>
+          </div>
+        </div>
+
+        <!-- 2. MULTI-SELECT DROPDOWN: SUBGÉNEROS Y TEMÁTICAS (42) -->
+        <div class="relative" id="subgenresDropdownWrapper">
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-medium text-gray-300">
+              Subgéneros y Temáticas <span class="text-gray-500">(42)</span>
+            </label>
+            <button type="button" onclick="clearSelection('subgenres')" class="text-[11px] text-gray-400 hover:text-white transition">
+              Todos
+            </button>
+          </div>
+
+          <button type="button" onclick="toggleDropdown('subgenres')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[#0C0E14] border hairline hover:border-white/20 text-left text-xs sm:text-sm transition">
+            <span id="subgenresDropdownSummary" class="text-gray-300 truncate pr-2">
+              Todos los subgéneros y temas
+            </span>
+            <i class="ph ph-caret-down text-gray-400 flex-shrink-0"></i>
+          </button>
+
+          <div id="subgenresSelectedChips" class="hidden flex flex-wrap gap-1.5 mt-2"></div>
+
+          <div id="subgenresDropdownPanel" class="hidden dropdown-panel absolute left-0 right-0 mt-2 rounded-2xl p-3 z-30">
+            <div class="relative mb-2.5">
+              <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+              <input id="subgenresSearchInput" type="text" oninput="filterDropdownList('subgenres')" placeholder="Buscar subgénero o tema (ej. Navideñas, Fe, Cyberpunk)..." class="w-full bg-[#0C0E14] border hairline rounded-xl pl-8 pr-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-white/25" />
+            </div>
+            <div id="subgenresOptionsList" class="max-h-60 overflow-y-auto space-y-0.5 pr-1"></div>
+          </div>
+        </div>
+
+        <!-- 3. INTERRUPTOR DE COMBINACIÓN: CUALQUIERA (O) vs EXACTA (Y) -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-medium text-gray-300">Combinación de etiquetas</span>
+            <span id="matchModeDesc" class="text-[11px] text-gray-400">Al menos una coincidencia</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#0C0E14] border hairline">
+            <button type="button" id="modeOrBtn" onclick="setMatchMode('OR')" class="py-2 px-3 rounded-lg text-xs font-semibold transition season-accent-bg">
+              Cualquiera (O)
+            </button>
+            <button type="button" id="modeAndBtn" onclick="setMatchMode('AND')" class="py-2 px-3 rounded-lg text-xs font-medium transition text-gray-400 hover:text-white">
+              Exacta (Y)
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. PLATAFORMAS EN MÉXICO + INTERRUPTOR "SOLO GRATIS EN MÉXICO" -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="platformSelect" class="text-xs font-medium text-gray-300">
+              Plataforma en México
+            </label>
+            <button type="button" id="freeOnlyToggleBtn" onclick="toggleFreeOnly()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-sageFree/15 text-sageFree border border-sageFree/30 hover:bg-sageFree/25 transition">
+              <span class="w-1.5 h-1.5 rounded-full bg-sageFree"></span>
+              Solo Gratis en México
+            </button>
+          </div>
+          <div class="relative">
+            <select id="platformSelect" onchange="onFilterChange()" class="w-full appearance-none bg-[#0C0E14] border hairline hover:border-white/20 rounded-xl px-4 py-3 pr-10 text-xs sm:text-sm text-gray-200 focus:outline-none transition">
+              <option value="ALL">Todas las plataformas en México</option>
+              <option value="FREE_ONLY">Solo Gratis (ViX, Pluto TV, Canela.TV, Tubi, Mercado Play)</option>
+              <optgroup label="Plataformas Gratuitas en México">
+                <option value="ViX">ViX (Gratis)</option>
+                <option value="Pluto TV">Pluto TV (Gratis)</option>
+                <option value="Canela.TV">Canela.TV (Gratis)</option>
+                <option value="Tubi">Tubi (Gratis)</option>
+                <option value="Mercado Play">Mercado Play (Gratis)</option>
+              </optgroup>
+              <optgroup label="Plataformas de Suscripción">
+                <option value="Netflix">Netflix</option>
+                <option value="Prime Video">Prime Video</option>
+                <option value="Disney+">Disney+</option>
+                <option value="Max">Max</option>
+                <option value="Paramount+">Paramount+</option>
+                <option value="Apple TV+">Apple TV+</option>
+                <option value="Claro Video">Claro Video</option>
+              </optgroup>
+            </select>
+            <i class="ph ph-caret-down absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></i>
+          </div>
+        </div>
+
+        <!-- 5. DÉCADA -->
+        <div>
+          <label for="decadeSelect" class="block text-xs font-medium text-gray-300 mb-1.5">
+            Década
+          </label>
+          <div class="relative">
+            <select id="decadeSelect" onchange="onFilterChange()" class="w-full appearance-none bg-[#0C0E14] border hairline hover:border-white/20 rounded-xl px-4 py-3 pr-10 text-xs sm:text-sm text-gray-200 focus:outline-none transition">
+              <option value="ALL">Todas las décadas</option>
+              <option value="2020s">2020s (2020 – Actualidad)</option>
+              <option value="2010s">2010s (2010 – 2019)</option>
+              <option value="2000s">2000s (2000 – 2009)</option>
+              <option value="90s">90s (1990 – 1999)</option>
+              <option value="80s">80s (1980 – 1989)</option>
+              <option value="70s">70s (1970 – 1979)</option>
+              <option value="PRE70">Clásicos pre-70s</option>
+            </select>
+            <i class="ph ph-caret-down absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></i>
+          </div>
+        </div>
+
+        <!-- 6. SLIDERS SUAVES: CALIFICACIÓN MÍNIMA Y DURACIÓN MÁXIMA -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 pt-1">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-medium text-gray-300">Calificación mínima</span>
+              <span class="text-xs font-semibold season-accent-text">
+                <span id="minRatingVal">0</span> / 100
+              </span>
+            </div>
+            <input id="minRatingSlider" type="range" min="0" max="95" step="5" value="0" oninput="onSliderUpdate()" class="w-full minimal-slider" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-medium text-gray-300">Duración máxima</span>
+              <span class="text-xs font-semibold text-gray-200">
+                Hasta <span id="maxRuntimeVal" class="season-accent-text">240</span> min
+              </span>
+            </div>
+            <input id="maxRuntimeSlider" type="range" min="75" max="240" step="5" value="240" oninput="onSliderUpdate()" class="w-full minimal-slider" />
+          </div>
+        </div>
+
+        <!-- BOTÓN PRINCIPAL DE SORTEO -->
+        <div class="pt-2">
+          <button type="button" id="spinMainBtn" onclick="spinRandomMovie()" class="w-full py-3.5 px-6 rounded-2xl season-accent-bg font-display font-bold text-sm sm:text-[15px] tracking-tight transition-all duration-200 flex items-center justify-center gap-2.5 shadow-lg hover:brightness-110 active:scale-[0.99]">
+            <i id="spinMainIcon" class="ph-bold ph-shuffle text-lg"></i>
+            <span>Sorpréndeme (Película Aleatoria)</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- =================================================================== -->
+      <!-- COLUMNA DERECHA: ESCENARIO DEL RESULTADO                            -->
+      <!-- =================================================================== -->
+      <section class="lg:sticky lg:top-28 space-y-6">
+        <div id="resultCardShell" class="editorial-card rounded-3xl p-6 sm:p-10 min-h-[540px] flex flex-col justify-between transition-all duration-300">
+
+          <!-- Estado Inicial -->
+          <div id="emptyStateView" class="my-auto max-w-lg mx-auto text-center py-8">
+            <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-white/[0.03] border hairline flex items-center justify-center season-accent-text">
+              <i class="ph ph-film-strip text-3xl"></i>
+            </div>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-white mb-3">
+              ¿Qué vemos hoy en México?
+            </h2>
+            <p class="text-sm text-gray-400 leading-relaxed mb-7">
+              Selecciona uno o varios géneros, subgéneros o temáticas especiales —desde <span class="text-gray-200">Navideñas</span> y <span class="text-gray-200">Religiosas / Fe</span> hasta <span class="text-gray-200">Cine Mexicano</span> o joyas <span class="text-sageFree">Gratis</span>— y deja que Joshy Ediciones elija por ti.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+              <button type="button" onclick="quickFilterTag('subgenre', 'Navideñas / Decembrinas')" class="px-3.5 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border hairline text-xs font-medium text-gray-200 transition">
+                Navideñas
+              </button>
+              <button type="button" onclick="quickFilterTag('genre', 'Religiosas / Fe y Milagros')" class="px-3.5 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border hairline text-xs font-medium text-gray-200 transition">
+                Religiosas / Fe
+              </button>
+              <button type="button" onclick="quickFilterTag('genre', 'Cine Mexicano')" class="px-3.5 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border hairline text-xs font-medium text-gray-200 transition">
+                Cine Mexicano
+              </button>
+              <button type="button" onclick="quickFreeSpin()" class="px-3.5 py-2 rounded-full bg-sageFree/15 hover:bg-sageFree/25 border border-sageFree/30 text-xs font-medium text-sageFree transition">
+                Solo Gratis en México
+              </button>
+            </div>
+          </div>
+
+          <!-- Estado Sin Coincidencias -->
+          <div id="emptyResultView" class="hidden my-auto max-w-md mx-auto text-center py-8">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-white/[0.03] border hairline flex items-center justify-center text-gray-300">
+              <i class="ph ph-magnifying-glass text-2xl"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2">
+              Sin coincidencias para esta combinación
+            </h3>
+            <p class="text-sm text-gray-400 leading-relaxed mb-6">
+              Ningún título cumple todos esos filtros simultáneamente. Prueba cambiar el modo a <strong class="text-gray-200">Cualquiera (O)</strong> o ampliar las plataformas.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button type="button" onclick="switchToOrModeAndSpin()" class="px-4 py-2.5 rounded-xl season-accent-bg font-semibold text-xs sm:text-sm transition">
+                Cambiar a Cualquiera (O)
+              </button>
+              <button type="button" onclick="resetAllFilters()" class="px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.09] border hairline text-gray-200 text-xs sm:text-sm transition">
+                Reiniciar filtros
+              </button>
+            </div>
+          </div>
+
+          <!-- Tarjeta de Película Recomendada -->
+          <div id="movieResultView" class="hidden animate-card-reveal">
+            <div class="flex flex-col md:flex-row gap-7 lg:gap-9 items-start">
+              <!-- Contenedor de Portada Real 2:3 -->
+              <div class="w-full max-w-[230px] sm:max-w-[245px] md:w-[240px] flex-shrink-0 mx-auto md:mx-0">
+                <div id="posterContainer" class="aspect-[2/3] w-full rounded-2xl overflow-hidden border border-white/10 shadow-[0_20px_45px_-12px_rgba(0,0,0,0.75)] relative bg-[#191D2B]"></div>
+              </div>
+
+              <!-- Información Detallada -->
+              <div class="flex-1 min-w-0 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-4 mb-4">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <span id="movieYearText" class="px-2.5 py-1 rounded-lg bg-white/[0.05] border hairline text-gray-200 font-semibold">
+                        2024
+                      </span>
+                      <span id="movieRuntimeText" class="px-2.5 py-1 rounded-lg bg-white/[0.03] border hairline text-gray-300 font-medium flex items-center gap-1">
+                        <i class="ph ph-clock"></i> 115 min
+                      </span>
+                    </div>
+
+                    <!-- Anillo Circular de Calificación -->
+                    <div class="flex items-center gap-2.5 flex-shrink-0" title="Calificación de crítica y audiencia">
+                      <div class="relative w-12 h-12 flex items-center justify-center">
+                        <svg class="w-12 h-12 -rotate-90" viewBox="0 0 48 48">
+                          <circle cx="24" cy="24" r="19" stroke="rgba(255,255,255,0.09)" stroke-width="3.5" fill="none" />
+                          <circle id="scoreRingProgress" class="score-ring-circle" cx="24" cy="24" r="19" stroke="var(--season-accent)" stroke-width="3.5" stroke-linecap="round" fill="none" stroke-dasharray="119.38" stroke-dashoffset="12" />
+                        </svg>
+                        <span id="movieScoreNumber" class="absolute font-display font-bold text-xs text-white">92</span>
+                      </div>
+                      <span class="hidden sm:inline text-[11px] text-gray-400 leading-tight">Puntaje<br/>Global</span>
+                    </div>
+                  </div>
+
+                  <!-- Título Principal -->
+                  <h2 id="movieTitleText" class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-white leading-tight">
+                    Título de la Película
+                  </h2>
+                  <p id="movieDirectorText" class="text-xs sm:text-sm text-gray-400 mt-1.5 mb-5">
+                    Dir. Director
+                  </p>
+
+                  <!-- Sinopsis -->
+                  <p id="movieSynopsisText" class="text-sm sm:text-[15px] text-gray-300 leading-relaxed mb-6">
+                    Sinopsis completa en español.
+                  </p>
+
+                  <!-- Etiquetas -->
+                  <div id="movieBadgesContainer" class="flex flex-wrap gap-1.5 mb-6"></div>
+                </div>
+
+                <!-- Plataformas en Streaming en México -->
+                <div class="pt-5 border-t hairline">
+                  <div class="flex items-center justify-between mb-2.5">
+                    <span class="text-xs font-medium text-gray-400">
+                      Disponible en México
+                    </span>
+                    <span id="movieFreeNotice" class="hidden text-[11px] font-medium text-sageFree flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-sageFree"></span>
+                      Opción gratuita disponible
+                    </span>
+                  </div>
+                  <div id="moviePlatformsContainer" class="flex flex-wrap gap-2"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Barra de Acciones Inferiores -->
+            <div class="mt-8 pt-5 border-t hairline flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <a id="whereToWatchLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.11] border hairline text-white font-medium text-xs sm:text-sm flex items-center gap-2 transition">
+                  <i class="ph ph-arrow-up-right season-accent-text text-base"></i>
+                  <span>Buscar dónde ver</span>
+                </a>
+
+                <button type="button" onclick="toggleWatchlistCurrent()" class="px-4 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border hairline text-gray-200 font-medium text-xs sm:text-sm flex items-center gap-2 transition">
+                  <i id="watchlistBtnIcon" class="ph ph-bookmark-simple season-accent-text text-base"></i>
+                  <span id="watchlistBtnLabel">Guardar en Mi Lista</span>
+                </button>
+
+                <button type="button" onclick="copyShareText()" title="Copiar recomendación" class="p-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border hairline text-gray-400 hover:text-white transition">
+                  <i class="ph ph-share-network text-base"></i>
+                </button>
+              </div>
+
+              <button type="button" onclick="spinRandomMovie()" class="px-4 py-2.5 rounded-xl season-accent-pill border font-semibold text-xs sm:text-sm flex items-center gap-2 hover:brightness-110 transition">
+                <i class="ph-bold ph-arrows-clockwise"></i>
+                <span>Otra sugerencia</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Historial Reciente de la Sesión -->
+        <div id="historyBarContainer" class="hidden editorial-card rounded-2xl px-5 py-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-gray-400 flex items-center gap-1.5">
+              <i class="ph ph-clock-counter-clockwise season-accent-text"></i>
+              Historial reciente
+            </span>
+            <button type="button" onclick="clearSessionHistory()" class="text-[11px] text-gray-500 hover:text-gray-300 transition">
+              Limpiar
+            </button>
+          </div>
+          <div id="historyItemsRow" class="flex gap-2 overflow-x-auto pb-1"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="max-w-[1340px] mx-auto px-4 sm:px-8 py-7 mt-4 border-t hairline flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+    <div>
+      <span class="font-display font-semibold text-gray-300">Joshy Ediciones</span> &mdash; Qué Ver Hoy • Película Aleatoria
+    </div>
+    <div>
+      Catálogo para México: ViX, Pluto TV, Canela.TV, Tubi, Mercado Play y plataformas SVOD.
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- CAJÓN LATERAL: MI LISTA GUARDADA                                        -->
+  <!-- ======================================================================= -->
+  <div id="drawerBackdrop" onclick="toggleDrawer()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden"></div>
+  <aside id="watchlistDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#131620] border-l hairline z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-6 py-5 border-b hairline flex items-center justify-between">
+      <div>
+        <h3 class="font-display font-bold text-lg text-white">Mi Lista</h3>
+        <p class="text-xs text-gray-400">Películas guardadas en este navegador</p>
+      </div>
+      <button type="button" onclick="toggleDrawer()" class="p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] text-gray-300 transition">
+        <i class="ph ph-x text-lg"></i>
+      </button>
+    </div>
+    <div id="watchlistDrawerBody" class="flex-1 overflow-y-auto p-6 space-y-3"></div>
+  </aside>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL CONFIGURACIÓN OPCIONAL API TMDB (REGIÓN MX)                       -->
+  <!-- ======================================================================= -->
+  <div id="tmdbModal" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="editorial-card rounded-3xl max-w-md w-full p-6 sm:p-7">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display font-bold text-lg text-white">
+          Configuración de Catálogo MX
+        </h3>
+        <button type="button" onclick="closeTmdbModal()" class="p-1.5 rounded-lg hover:bg-white/[0.06] text-gray-400">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-5">
+        Qué Ver Hoy descarga automáticamente las portadas oficiales y funciona con su base integrada de 120 películas en México. Si deseas ampliar los resultados en vivo, puedes conectar tu <strong class="text-gray-200">API Key de TMDB (v3)</strong> para la región MX.
+      </p>
+      <div class="space-y-4">
+        <div>
+          <label for="tmdbKeyInput" class="block text-xs font-medium text-gray-300 mb-1.5">
+            API Key de TMDB (Opcional)
+          </label>
+          <input id="tmdbKeyInput" type="password" placeholder="Pega tu API Key v3 aquí..." class="w-full bg-[#0C0E14] border hairline focus:border-white/25 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none" />
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" onclick="clearTmdbApiKey()" class="px-4 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-xs font-medium text-gray-300 transition">
+            Usar catálogo local
+          </button>
+          <button type="button" onclick="saveTmdbApiKey()" class="px-4 py-2 rounded-xl season-accent-bg font-semibold text-xs transition">
+            Guardar configuración
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast discreto -->
+  <div id="toastBanner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#191D2B] border border-white/10 text-gray-100 text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300">
+    <span class="w-2 h-2 rounded-full season-accent-bg"></span>
+    <span id="toastText">Listo</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. TAXONOMÍA: 26 GÉNEROS PRINCIPALES Y 42 SUBGÉNEROS / TEMÁTICAS
+    // =========================================================================
+    const GENRES_26 = [
+      "Acción", "Animación", "Aventura", "Bélico / Guerra", "Biografía",
+      "Ciencia Ficción", "Cine de Culto", "Cine de Oro", "Cine Mexicano",
+      "Comedia", "Crimen", "Deportes", "Documental", "Drama",
+      "Familiar", "Fantasía", "Histórica", "Infantil", "Misterio",
+      "Musical", "Noir / Cine Negro", "Religiosas / Fe y Milagros",
+      "Romance", "Suspenso / Thriller", "Terror", "Western / Viejo Oeste"
+    ];
+
+    const SUBGENRES_42 = [
+      "Alta Fantasía", "Amistad y Camaradería", "Apocalipsis / Fin del Mundo",
+      "Artes Marciales", "Atracos / Robos Perfectos", "Basada en Hechos Reales",
+      "Bíblica / Épica", "Catástrofes Naturales", "Cine Independiente",
+      "Clásicos de Culto", "Comedia Negra", "Comedia Romántica",
+      "Comedia Mexicana", "Coming-of-Age / Juventud", "Conciertos y Música",
+      "Crimen Real / Detectives", "Cyberpunk / Futurista", "Día de Muertos",
+      "Distopía", "Drama Familiar", "Drama Psicológico",
+      "Espionaje / Agentes", "Extraterrestres / Ovnis", "Fantasmas / Paranormal",
+      "Fe y Superación", "Halloween / Brujas", "Inteligencia Artificial",
+      "Juicios / Legal", "Mafia y Gánsteres", "Navideñas / Decembrinas",
+      "Ópera Espacial", "Parodia / Sátira", "Policiaca",
+      "Posapocalíptica", "Road Trip / Viaje en Carretera", "Slasher / Asesinos",
+      "Sobrenatural", "Superhéroes", "Supervivencia Extrema",
+      "Terror Psicológico", "Viajes en el Tiempo", "Zombis y Vampiros"
+    ];
+
+    const FREE_PLATFORMS = ["ViX", "Pluto TV", "Canela.TV", "Tubi", "Mercado Play"];
+
+    // =========================================================================
+    // 2. CONFIGURACIÓN ADAPTATIVA DE LOS 12 MESES DEL AÑO + ADORNOS DE LOGO
+    // =========================================================================
+    const MONTHLY_THEMES = {
+      0: {
+        name: "Enero • Nuevos Comienzos",
+        title: "Temporada de Enero: Nuevos Comienzos y Superación",
+        subtitle: "Historias inspiradoras, metas cumplidas y dramas motivacionales en México.",
+        btnLabel: "Sorteo Inspirador de Enero",
+        accent: "#6BB8E8",
+        secondary: "#E2B86B",
+        icon: "ph-sparkle",
+        filterType: "subgenre",
+        filterValue: "Fe y Superación"
+      },
+      1: {
+        name: "Febrero • Romance",
+        title: "Temporada de Febrero: Especial Romance y Comedia Romántica",
+        subtitle: "Historias de amor inolvidables, citas de película y clásicos románticos en MX.",
+        btnLabel: "Sorteo Romántico",
+        accent: "#E38B9B",
+        secondary: "#E2B86B",
+        icon: "ph-heart",
+        filterType: "genre",
+        filterValue: "Romance"
+      },
+      2: {
+        name: "Marzo • Fe y Reflexión",
+        title: "Temporada de Marzo: Cine de Fe, Milagros y Reflexión",
+        subtitle: "Relatos espirituales, esperanza y dramas humanos disponibles en México.",
+        btnLabel: "Sorteo Fe y Reflexión",
+        accent: "#E2B86B",
+        secondary: "#8FA8E8",
+        icon: "ph-sun-horizon",
+        filterType: "genre",
+        filterValue: "Religiosas / Fe y Milagros"
+      },
+      3: {
+        name: "Abril • Semana Santa",
+        title: "Temporada de Abril: Épicas Bíblicas y Semana Santa",
+        subtitle: "Grandes producciones históricas, bíblicas y espirituales para ver en familia.",
+        btnLabel: "Sorteo Semana Santa",
+        accent: "#D9AE64",
+        secondary: "#5BB98C",
+        icon: "ph-cross",
+        filterType: "genre",
+        filterValue: "Religiosas / Fe y Milagros"
+      },
+      4: {
+        name: "Mayo • Familia y Drama",
+        title: "Temporada de Mayo: Especial Familia, Madre e Historias del Corazón",
+        subtitle: "Dramas familiares emotivos y películas para compartir en casa.",
+        btnLabel: "Sorteo Familiar",
+        accent: "#7CC6A4",
+        secondary: "#E38B9B",
+        icon: "ph-flower-lotus",
+        filterType: "subgenre",
+        filterValue: "Drama Familiar"
+      },
+      5: {
+        name: "Junio • Ciencia Ficción",
+        title: "Temporada de Junio: Ciencia Ficción y Mundos Futuristas",
+        subtitle: "Viajes espaciales, inteligencia artificial y distopías en streaming MX.",
+        btnLabel: "Sorteo Ciencia Ficción",
+        accent: "#7CA5F8",
+        secondary: "#5BB98C",
+        icon: "ph-planet",
+        filterType: "genre",
+        filterValue: "Ciencia Ficción"
+      },
+      6: {
+        name: "Julio • Aventura y Acción",
+        title: "Temporada de Julio: Verano de Aventura y Acción",
+        subtitle: "Expediciones épicas, adrenalina y entretenimiento de verano en México.",
+        btnLabel: "Sorteo Verano de Acción",
+        accent: "#E5A85B",
+        secondary: "#6BB8E8",
+        icon: "ph-compass",
+        filterType: "genre",
+        filterValue: "Aventura"
+      },
+      7: {
+        name: "Agosto • Cine de Culto",
+        title: "Temporada de Agosto: Cine de Culto y Joyas Independientes",
+        subtitle: "Obras maestras, thrillers inolvidables y favoritos de la cinefilia.",
+        btnLabel: "Sorteo Cine de Culto",
+        accent: "#A695F8",
+        secondary: "#E2B86B",
+        icon: "ph-film-reel",
+        filterType: "genre",
+        filterValue: "Cine de Culto"
+      },
+      8: {
+        name: "Septiembre • Cine Mexicano",
+        title: "Temporada de Septiembre: Orgullo del Cine Mexicano",
+        subtitle: "Desde la Época de Oro hasta el cine mexicano contemporáneo en ViX y streaming.",
+        btnLabel: "Sorteo Cine Mexicano",
+        accent: "#5BB98C",
+        secondary: "#E37B7B",
+        icon: "ph-flag",
+        filterType: "genre",
+        filterValue: "Cine Mexicano"
+      },
+      9: {
+        name: "Octubre • Terror y Halloween",
+        title: "Temporada de Octubre: Noches de Terror y Suspenso",
+        subtitle: "Clásicos de Halloween, terror sobrenatural y suspenso psicológico en MX.",
+        btnLabel: "Sorteo Terror y Halloween",
+        accent: "#E28B5B",
+        secondary: "#A695F8",
+        icon: "ph-ghost",
+        filterType: "genre",
+        filterValue: "Terror"
+      },
+      10: {
+        name: "Noviembre • Día de Muertos",
+        title: "Temporada de Noviembre: Día de Muertos y Tradición",
+        subtitle: "Historias sobre la memoria, el más allá y nuestras raíces mexicanas.",
+        btnLabel: "Sorteo Día de Muertos",
+        accent: "#E59D54",
+        secondary: "#C48AE8",
+        icon: "ph-flower",
+        filterType: "subgenre",
+        filterValue: "Día de Muertos"
+      },
+      11: {
+        name: "Diciembre • Navidad y Fin de Año",
+        title: "Temporada de Diciembre: Especial Navidad y Fin de Año",
+        subtitle: "Clásicos navideños, comedias decembrinas e historias familiares disponibles en México.",
+        btnLabel: "Sorteo Navideño y Fin de Año",
+        accent: "#5BB98C",
+        secondary: "#E2B86B",
+        icon: "ph-snowflake",
+        filterType: "subgenre",
+        filterValue: "Navideñas / Decembrinas"
+      }
+    };
+
+    const LOGO_CORNER_SVGS = {
+      // Enero: Estrella dorada de Año Nuevo
+      0: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 2L19.4 11.2L29 12.2L21.6 18.5L23.8 28L16 22.8L8.2 28L10.4 18.5L3 12.2L12.6 11.2L16 2Z" fill="#F4C95D" stroke="#131620" stroke-width="1.5"/>
+            <circle cx="16" cy="15.5" r="2.5" fill="#FFF7D6"/>
+          </svg>`,
+      // Febrero: Corazón / Rosa romántica
+      1: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 27.5C16 27.5 4.5 19.8 4.5 11.5C4.5 7.6 7.5 4.8 11.1 4.8C13.4 4.8 15.2 6 16 7.6C16.8 6 18.6 4.8 20.9 4.8C24.5 4.8 27.5 7.6 27.5 11.5C27.5 19.8 16 27.5 16 27.5Z" fill="#E14B6A" stroke="#131620" stroke-width="1.6"/>
+            <path d="M10.5 9.5C9.5 10.3 9 11.5 9.2 12.8" stroke="#FFC2D1" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>`,
+      // Marzo: Flor de primavera / brote
+      2: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="9" r="4.5" fill="#F2B880"/><circle cx="22.5" cy="14" r="4.5" fill="#E5989B"/>
+            <circle cx="20" cy="21.5" r="4.5" fill="#F2B880"/><circle cx="12" cy="21.5" r="4.5" fill="#E5989B"/>
+            <circle cx="9.5" cy="14" r="4.5" fill="#F2B880"/>
+            <circle cx="16" cy="15.5" r="3.8" fill="#FFF1B8" stroke="#131620" stroke-width="1.2"/>
+          </svg>`,
+      // Abril: Cruz luminosa de reflexión / Semana Santa
+      3: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="13.5" y="4" width="5" height="24" rx="2" fill="#E2B86B" stroke="#131620" stroke-width="1.4"/>
+            <rect x="7" y="10.5" width="18" height="5" rx="2" fill="#E2B86B" stroke="#131620" stroke-width="1.4"/>
+            <circle cx="16" cy="13" r="2" fill="#FFF8DC"/>
+          </svg>`,
+      // Mayo: Flor primaveral / Día de las Madres
+      4: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 4C18.5 8 18.5 12 16 15C13.5 12 13.5 8 16 4Z" fill="#FF8FA3"/>
+            <path d="M27 15C23 17.5 19 17.5 16 15C19 12.5 23 12.5 27 15Z" fill="#FF8FA3"/>
+            <path d="M16 26C13.5 22 13.5 18 16 15C18.5 18 18.5 22 16 26Z" fill="#FF8FA3"/>
+            <path d="M5 15C9 12.5 13 12.5 16 15C13 17.5 9 17.5 5 15Z" fill="#FF8FA3"/>
+            <circle cx="16" cy="15" r="3.5" fill="#FFD166" stroke="#131620" stroke-width="1.3"/>
+          </svg>`,
+      // Junio: Sol de verano
+      5: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="7" fill="#F7B538" stroke="#131620" stroke-width="1.5"/>
+            <path d="M16 3V6M16 26V29M3 16H6M26 16H29M6.8 6.8L9 9M23 23L25.2 25.2M25.2 6.8L23 9M9 23L6.8 25.2" stroke="#F7B538" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>`,
+      // Julio: Palomitas de cine de verano
+      6: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="10" r="3.5" fill="#FFF3B0"/><circle cx="16" cy="8.5" r="4" fill="#FFE66D"/><circle cx="20" cy="10.5" r="3.5" fill="#FFF3B0"/>
+            <path d="M9 12H23L21 27H11L9 12Z" fill="#D64045" stroke="#131620" stroke-width="1.4"/>
+            <path d="M13 12L13.7 27M19 12L18.3 27" stroke="#FFFFFF" stroke-width="2"/>
+          </svg>`,
+      // Agosto: Destello de cine de culto
+      7: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 3L18.8 13.2L29 16L18.8 18.8L16 29L13.2 18.8L3 16L13.2 13.2L16 3Z" fill="#A594F9" stroke="#131620" stroke-width="1.5"/>
+            <circle cx="16" cy="16" r="2.2" fill="#FFFFFF"/>
+          </svg>`,
+      // Septiembre: Bandera Mexicana Tricolor
+      8: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g transform="rotate(10 16 16)">
+              <rect x="4" y="6" width="24" height="17" rx="3" fill="#FFFFFF" stroke="#131620" stroke-width="1.6"/>
+              <path d="M4 9C4 7.34315 5.34315 6 7 6H12V23H7C5.34315 23 4 21.6569 4 20V9Z" fill="#006847"/>
+              <path d="M20 6H25C26.6569 6 28 7.34315 28 9V20C28 21.6569 26.6569 23 25 23H20V6Z" fill="#CE1126"/>
+              <circle cx="16" cy="14.5" r="2.1" fill="#8C6239"/>
+              <path d="M14.2 16.5C15 17.3 17 17.3 17.8 16.5" stroke="#006847" stroke-width="1.2" stroke-linecap="round"/>
+            </g>
+          </svg>`,
+      // Octubre: Calabaza de Halloween
+      9: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 7C16 5 17.5 3.5 19.5 3.5" stroke="#5BB98C" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="16" cy="18" rx="11" ry="8.5" fill="#E87A3D" stroke="#131620" stroke-width="1.5"/>
+            <ellipse cx="16" cy="18" rx="5.5" ry="8.5" stroke="#B8531E" stroke-width="1.2"/>
+            <path d="M11.5 15.5L13.5 14L14.5 16H11.5Z" fill="#131620"/>
+            <path d="M20.5 15.5L18.5 14L17.5 16H20.5Z" fill="#131620"/>
+          </svg>`,
+      // Noviembre: Flor de Cempasúchil mexicana
+      10: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="10.5" fill="#F28500" stroke="#131620" stroke-width="1.5"/>
+            <circle cx="16" cy="16" r="7.2" fill="#FF9F1C" stroke="#D96B00" stroke-width="1.3" stroke-dasharray="2.5 2"/>
+            <circle cx="16" cy="16" r="3.6" fill="#FFBF00"/>
+          </svg>`,
+      // Diciembre: Ramita y flor roja de Nochebuena
+      11: `<svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 17C10 11 5 12 4 16C8 19 12 19 17 17Z" fill="#2D8A57" stroke="#131620" stroke-width="1.2"/>
+            <path d="M17 17C24 11 29 12 30 16C26 19 22 19 17 17Z" fill="#2D8A57" stroke="#131620" stroke-width="1.2"/>
+            <path d="M17 17C13 24 14 29 17 30C20 29 21 24 17 17Z" fill="#247347" stroke="#131620" stroke-width="1.2"/>
+            <path d="M17 16C14 9 15 5 17 4C19 5 20 9 17 16Z" fill="#D92B3A" stroke="#131620" stroke-width="1.1"/>
+            <path d="M17 16C23 13 27 14 28 16.5C26 18.5 22 18.5 17 16Z" fill="#E63946" stroke="#131620" stroke-width="1.1"/>
+            <path d="M17 16C11 13 7 14 6 16.5C8 18.5 12 18.5 17 16Z" fill="#E63946" stroke="#131620" stroke-width="1.1"/>
+            <path d="M17 16C12 20 11 24 13 25.5C15.5 24.5 16.5 21 17 16Z" fill="#C92230" stroke="#131620" stroke-width="1.1"/>
+            <path d="M17 16C22 20 23 24 21 25.5C18.5 24.5 17.5 21 17 16Z" fill="#C92230" stroke="#131620" stroke-width="1.1"/>
+            <circle cx="17" cy="16" r="2.2" fill="#F4C95D" stroke="#131620" stroke-width="0.9"/>
+          </svg>`
+    };
+
+    // =========================================================================
+    // 3. CATÁLOGO DE 120 PELÍCULAS DISPONIBLES EN MÉXICO (CON TÍTULO ORIGINAL)
+    // =========================================================================
+    const MOVIES_CATALOG = [
+      // --- NAVIDEÑAS / DECEMBRINAS (16) ---
+      { id: 1, title: "Mi Pobre Angelito", originalTitle: "Home Alone", isSpanish: false, year: 1990, decade: "90s", runtime: 103, score: 86, director: "Chris Columbus", genres: ["Comedia", "Familiar"], subgenres: ["Navideñas / Decembrinas", "Clásicos de Culto"], platforms: ["Disney+"], colors: ["#3A1E24", "#182825"], synopsis: "Un niño de ocho años debe defender su casa en Chicago de dos torpes ladrones después de que su familia lo olvida accidentalmente al irse de vacaciones de Navidad." },
+      { id: 2, title: "Mi Pobre Angelito 2: Perdido en Nueva York", originalTitle: "Home Alone 2: Lost in New York", isSpanish: false, year: 1992, decade: "90s", runtime: 120, score: 81, director: "Chris Columbus", genres: ["Comedia", "Familiar", "Aventura"], subgenres: ["Navideñas / Decembrinas"], platforms: ["Disney+"], colors: ["#2C2137", "#19262E"], synopsis: "Kevin aborda por error el avión equivocado y termina solo en la ciudad de Nueva York durante las fiestas decembrinas, reencontrándose con los bandidos mojados." },
+      { id: 3, title: "El Expreso Polar", originalTitle: "The Polar Express", isSpanish: false, year: 2004, decade: "2000s", runtime: 100, score: 83, director: "Robert Zemeckis", genres: ["Animación", "Aventura", "Familiar", "Fantasía"], subgenres: ["Navideñas / Decembrinas"], platforms: ["Max", "Prime Video"], colors: ["#1B2A4A", "#121726"], synopsis: "En Nochebuena, un niño que duda de la existencia de Santa Claus aborda un misterioso tren mágico con destino al Polo Norte." },
+      { id: 4, title: "Klaus", originalTitle: "Klaus", isSpanish: false, year: 2019, decade: "2010s", runtime: 96, score: 95, director: "Sergio Pablos", genres: ["Animación", "Comedia", "Familiar", "Aventura"], subgenres: ["Navideñas / Decembrinas", "Amistad y Camaradería"], platforms: ["Netflix"], colors: ["#243B4A", "#151D29"], synopsis: "Un cartero egoísta enviado a una isla helada del círculo polar forja una amistad inesperada con un solitario carpintero fabricante de juguetes." },
+      { id: 5, title: "El Grinch", originalTitle: "How the Grinch Stole Christmas", isSpanish: false, year: 2000, decade: "2000s", runtime: 104, score: 78, director: "Ron Howard", genres: ["Comedia", "Familiar", "Fantasía"], subgenres: ["Navideñas / Decembrinas"], platforms: ["Netflix", "Prime Video"], colors: ["#1D3A2B", "#131A1D"], synopsis: "En las afueras de Villaquién, una criatura gruñona y verde planea arruinar la Navidad de todos los habitantes del pueblo." },
+      { id: 6, title: "El Grinch (Animada)", originalTitle: "The Grinch", isSpanish: false, year: 2018, decade: "2010s", runtime: 85, score: 80, director: "Scott Mosier, Yarrow Cheney", genres: ["Animación", "Comedia", "Familiar"], subgenres: ["Navideñas / Decembrinas"], platforms: ["Netflix", "Prime Video"], colors: ["#1F402E", "#141D24"], synopsis: "El cínico Grinch emprende una misión para robar la Navidad en Villaquién, pero el espíritu generoso de una niña cambia su corazón." },
+      { id: 7, title: "Santa Cláusula", originalTitle: "The Santa Clause", isSpanish: false, year: 1994, decade: "90s", runtime: 97, score: 82, director: "John Pasquin", genres: ["Comedia", "Familiar", "Fantasía"], subgenres: ["Navideñas / Decembrinas"], platforms: ["Disney+"], colors: ["#3D1E26", "#18232C"], synopsis: "Tras provocar accidentalmente que Santa Claus caiga de su tejado en Nochebuena, un padre divorciado debe asumir mágicamente su puesto." },
+      { id: 8, title: "Elf: El Duende", originalTitle: "Elf", isSpanish: false, year: 2003, decade: "2000s", runtime: 97, score: 87, director: "Jon Favreau", genres: ["Comedia", "Familiar", "Fantasía"], subgenres: ["Navideñas / Decembrinas"], platforms: ["Max", "Prime Video"], colors: ["#1F3B2C", "#2B2219"], synopsis: "Criado como un elfo en el Polo Norte, un humano de gran estatura viaja a Nueva York en busca de su verdadero padre y del espíritu navideño." },
+      { id: 9, title: "El Descanso", originalTitle: "The Holiday", isSpanish: false, year: 2006, decade: "2000s", runtime: 136, score: 84, director: "Nancy Meyers", genres: ["Romance", "Comedia"], subgenres: ["Navideñas / Decembrinas", "Comedia Romántica"], platforms: ["Netflix", "Prime Video"], colors: ["#3A2B24", "#181E2B"], synopsis: "Dos mujeres con problemas amorosos en Inglaterra y California intercambian sus casas durante las vacaciones de Navidad." },
+      { id: 10, title: "Realmente Amor", originalTitle: "Love Actually", isSpanish: false, year: 2003, decade: "2000s", runtime: 135, score: 85, director: "Richard Curtis", genres: ["Romance", "Comedia", "Drama"], subgenres: ["Navideñas / Decembrinas", "Comedia Romántica"], platforms: ["Prime Video", "Apple TV+"], colors: ["#3D2229", "#181B26"], synopsis: "Ocho historias entrelazadas sobre el amor, la familia y los reencuentros se desarrollan en Londres durante las semanas previas a Navidad." },
+      { id: 11, title: "Las Crónicas de Navidad", originalTitle: "The Christmas Chronicles", isSpanish: false, year: 2018, decade: "2010s", runtime: 104, score: 81, director: "Clay Kaytis", genres: ["Aventura", "Comedia", "Familiar", "Fantasía"], subgenres: ["Navideñas / Decembrinas"], platforms: ["Netflix"], colors: ["#3B1D24", "#15202E"], synopsis: "Dos hermanos intentan grabar a Santa Claus en Nochebuena, pero terminan estrellando su trineo y deben ayudarlo a salvar las entregas." },
+      { id: 12, title: "Milagro en la Calle 34", originalTitle: "Miracle on 34th Street", isSpanish: false, year: 1994, decade: "90s", runtime: 114, score: 82, director: "Les Mayfield", genres: ["Drama", "Familiar", "Fantasía"], subgenres: ["Navideñas / Decembrinas", "Juicios / Legal"], platforms: ["Disney+"], colors: ["#2B2438", "#162129"], synopsis: "Un amable anciano contratado como Santa en una tienda departamental afirma ser el auténtico Kris Kringle y va a juicio para demostrarlo." },
+      { id: 13, title: "¡Qué Bello es Vivir!", originalTitle: "It's a Wonderful Life", isSpanish: false, year: 1946, decade: "PRE70", runtime: 130, score: 96, director: "Frank Capra", genres: ["Drama", "Familiar", "Fantasía"], subgenres: ["Navideñas / Decembrinas", "Fe y Superación", "Clásicos de Culto"], platforms: ["Pluto TV", "Prime Video", "Tubi"], colors: ["#2A2E3D", "#151821"], synopsis: "En Nochebuena, un ángel desciende del cielo para mostrarle a un hombre desesperado cómo habría sido la vida de su pueblo si él nunca hubiera nacido." },
+      { id: 14, title: "Los Fantasmas de Scrooge", originalTitle: "A Christmas Carol", isSpanish: false, year: 2009, decade: "2000s", runtime: 96, score: 79, director: "Robert Zemeckis", genres: ["Animación", "Drama", "Familiar", "Fantasía"], subgenres: ["Navideñas / Decembrinas"], platforms: ["Disney+"], colors: ["#22293A", "#12151E"], synopsis: "El avaro Ebenezer Scrooge recibe la visita de tres espíritus navideños que lo obligan a enfrentar su pasado, presente y futuro." },
+      { id: 15, title: "Operación Regalo", originalTitle: "Arthur Christmas", isSpanish: false, year: 2011, decade: "2010s", runtime: 97, score: 88, director: "Sarah Smith", genres: ["Animación", "Comedia", "Familiar"], subgenres: ["Navideñas / Decembrinas"], platforms: ["Max", "Prime Video"], colors: ["#3A1F26", "#162624"], synopsis: "Cuando la operación ultra tecnológica de Santa olvida entregar un solo regalo, su hijo menor emprende una misión contrarreloj antes del amanecer." },
+      { id: 16, title: "Una Navidad de Locos", originalTitle: "Christmas with the Kranks", isSpanish: false, year: 2004, decade: "2000s", runtime: 99, score: 74, director: "Joe Roth", genres: ["Comedia", "Familiar"], subgenres: ["Navideñas / Decembrinas"], platforms: ["ViX", "Netflix"], colors: ["#24382B", "#1A1E29"], synopsis: "Un matrimonio decide saltarse la Navidad para irse de crucero, pero cuando su hija anuncia que volverá a casa deberán organizar la fiesta en horas." },
+
+      // --- RELIGIOSAS / FE Y MILAGROS (14) ---
+      { id: 17, title: "La Pasión de Cristo", originalTitle: "The Passion of the Christ", isSpanish: false, year: 2004, decade: "2000s", runtime: 127, score: 88, director: "Mel Gibson", genres: ["Religiosas / Fe y Milagros", "Drama", "Histórica"], subgenres: ["Bíblica / Épica"], platforms: ["ViX", "Star+ / Disney+", "Prime Video"], colors: ["#3B261D", "#161316"], synopsis: "Retrato conmovedor de las últimas doce horas en la vida de Jesús de Nazaret, desde la oración en el huerto de Getsemaní hasta la crucifixión." },
+      { id: 18, title: "El Príncipe de Egipto", originalTitle: "The Prince of Egypt", isSpanish: false, year: 1998, decade: "90s", runtime: 99, score: 93, director: "Brenda Chapman, Steve Hickner", genres: ["Animación", "Religiosas / Fe y Milagros", "Musical", "Drama"], subgenres: ["Bíblica / Épica", "Familiar"], platforms: ["Prime Video", "Netflix"], colors: ["#422D1C", "#191B26"], synopsis: "La historia épica de Moisés, criado como príncipe de Egipto junto a su hermano Ramsés hasta descubrir su verdadero destino como libertador." },
+      { id: 19, title: "Ben-Hur", originalTitle: "Ben-Hur", isSpanish: false, year: 1959, decade: "PRE70", runtime: 212, score: 94, director: "William Wyler", genres: ["Histórica", "Aventura", "Drama", "Religiosas / Fe y Milagros"], subgenres: ["Bíblica / Épica", "Clásicos de Culto"], platforms: ["Max", "Prime Video"], colors: ["#3D2D1E", "#171822"], synopsis: "Un príncipe judío traicionado por su amigo romano sobrevive a la esclavitud en galeras y busca justicia en la Judea del siglo I." },
+      { id: 20, title: "Los Diez Mandamientos", originalTitle: "The Ten Commandments", isSpanish: false, year: 1956, decade: "PRE70", runtime: 220, score: 91, director: "Cecil B. DeMille", genres: ["Histórica", "Drama", "Religiosas / Fe y Milagros"], subgenres: ["Bíblica / Épica", "Clásicos de Culto"], platforms: ["Paramount+", "Pluto TV"], colors: ["#3E2A1C", "#161824"], synopsis: "Monumental epopeya cinematográfica sobre la vida de Moisés, el éxodo del pueblo hebreo y la entrega de las tablas de la ley en el Sinaí." },
+      { id: 21, title: "Cuarto de Guerra", originalTitle: "War Room", isSpanish: false, year: 2015, decade: "2010s", runtime: 120, score: 85, director: "Alex Kendrick", genres: ["Religiosas / Fe y Milagros", "Drama"], subgenres: ["Fe y Superación", "Drama Familiar"], platforms: ["Netflix", "Claro Video"], colors: ["#2C293B", "#161922"], synopsis: "Una mujer con un matrimonio en crisis aprende el poder transformador de la oración gracias a la guía espiritual de una sabia anciana." },
+      { id: 22, title: "A Prueba de Fuego", originalTitle: "Fireproof", isSpanish: false, year: 2008, decade: "2000s", runtime: 122, score: 83, director: "Alex Kendrick", genres: ["Religiosas / Fe y Milagros", "Drama", "Romance"], subgenres: ["Fe y Superación", "Drama Familiar"], platforms: ["ViX", "Canela.TV", "Claro Video"], colors: ["#3D241C", "#181B24"], synopsis: "Un valiente capitán de bomberos que arriesga su vida por desconocidos acepta un reto de cuarenta días para salvar su propio matrimonio." },
+      { id: 23, title: "Milagros del Cielo", originalTitle: "Miracles from Heaven", isSpanish: false, year: 2016, decade: "2010s", runtime: 109, score: 84, director: "Patricia Riggen", genres: ["Religiosas / Fe y Milagros", "Drama", "Biografía"], subgenres: ["Basada en Hechos Reales", "Fe y Superación", "Drama Familiar"], platforms: ["Netflix", "Prime Video"], colors: ["#243447", "#151924"], synopsis: "Basada en hechos reales: una niña con una enfermedad digestiva incurable sobrevive a una caída y experimenta una sanación inexplicable." },
+      { id: 24, title: "El Cielo sí Existe", originalTitle: "Heaven Is for Real", isSpanish: false, year: 2014, decade: "2010s", runtime: 99, score: 80, director: "Randall Wallace", genres: ["Religiosas / Fe y Milagros", "Drama", "Biografía"], subgenres: ["Basada en Hechos Reales", "Fe y Superación"], platforms: ["Netflix", "Claro Video"], colors: ["#26384A", "#151822"], synopsis: "Un pastor de un pequeño pueblo enfrenta dudas y asombro cuando su hijo de cuatro años relata vivencias detalladas tras una cirugía de emergencia." },
+      { id: 25, title: "La Cabaña", originalTitle: "The Shack", isSpanish: false, year: 2017, decade: "2010s", runtime: 132, score: 82, director: "Stuart Hazeldine", genres: ["Religiosas / Fe y Milagros", "Drama", "Fantasía"], subgenres: ["Fe y Superación", "Drama Psicológico"], platforms: ["Prime Video", "ViX"], colors: ["#23362E", "#161B24"], synopsis: "Sumido en el dolor tras una tragedia familiar, un hombre recibe una misteriosa invitación para reunirse con Dios en una cabaña en el bosque." },
+      { id: 26, title: "Dios No Está Muerto", originalTitle: "God's Not Dead", isSpanish: false, year: 2014, decade: "2010s", runtime: 113, score: 79, director: "Harold Cronk", genres: ["Religiosas / Fe y Milagros", "Drama"], subgenres: ["Fe y Superación"], platforms: ["ViX", "Canela.TV", "Pluto TV"], colors: ["#262D40", "#141720"], synopsis: "Un estudiante universitario acepta el desafío de defender racionalmente su fe frente a un exigente profesor de filosofía." },
+      { id: 27, title: "El Caso de Cristo", originalTitle: "The Case for Christ", isSpanish: false, year: 2017, decade: "2010s", runtime: 112, score: 83, director: "Jon Gunn", genres: ["Religiosas / Fe y Milagros", "Drama", "Biografía"], subgenres: ["Basada en Hechos Reales", "Fe y Superación"], platforms: ["ViX", "Canela.TV"], colors: ["#282C3D", "#151720"], synopsis: "Un periodista de investigación ateo de Chicago intenta refutar la fe cristiana recién abrazada por su esposa examinando las evidencias históricas." },
+      { id: 28, title: "Marcelino Pan y Vino", originalTitle: "Marcelino pan y vino", isSpanish: true, year: 1955, decade: "PRE70", runtime: 91, score: 90, director: "Ladislao Vajda", genres: ["Religiosas / Fe y Milagros", "Drama", "Familiar"], subgenres: ["Clásicos de Culto"], platforms: ["ViX", "Pluto TV"], colors: ["#332B24", "#171820"], synopsis: "Un niño huérfano criado por frailes franciscanos en un convento comparte su pan y vino con una imagen de Cristo en el desván." },
+      { id: 29, title: "Resucitado", originalTitle: "Risen", isSpanish: false, year: 2016, decade: "2010s", runtime: 107, score: 81, director: "Kevin Reynolds", genres: ["Religiosas / Fe y Milagros", "Drama", "Misterio", "Histórica"], subgenres: ["Bíblica / Épica"], platforms: ["Netflix", "Prime Video"], colors: ["#3A2B20", "#181922"], synopsis: "Un tribuno militar romano escéptico recibe la orden de Poncio Pilato de investigar la desaparición del cuerpo de Jesús de Nazaret." },
+      { id: 30, title: "Un Lugar en el Cielo (Si Solo Pudiera Imaginar)", originalTitle: "I Can Only Imagine", isSpanish: false, year: 2018, decade: "2010s", runtime: 110, score: 86, director: "Jon Erwin, Andrew Erwin", genres: ["Religiosas / Fe y Milagros", "Drama", "Biografía", "Musical"], subgenres: ["Basada en Hechos Reales", "Fe y Superación", "Conciertos y Música"], platforms: ["ViX", "Prime Video"], colors: ["#263244", "#151822"], synopsis: "La historia real detrás de la famosa canción de esperanza y perdón compuesta por Bart Millard tras reconciliarse con su padre." },
+
+      // --- CINE MEXICANO Y DE ORO (18) ---
+      { id: 31, title: "Macario", originalTitle: "Macario", isSpanish: true, year: 1960, decade: "PRE70", runtime: 91, score: 96, director: "Roberto Gavaldón", genres: ["Cine Mexicano", "Cine de Oro", "Drama", "Fantasía"], subgenres: ["Día de Muertos", "Clásicos de Culto"], platforms: ["ViX", "Claro Video"], colors: ["#2B2623", "#14161D"], synopsis: "En la víspera del Día de Muertos, un humilde leñador mexicano que sueña con comerse un guajolote entero recibe la visita de Dios, el Diablo y la Muerte." },
+      { id: 32, title: "Ahí Está el Detalle", originalTitle: "Ahí está el detalle", isSpanish: true, year: 1940, decade: "PRE70", runtime: 112, score: 93, director: "Juan Bustillo Oro", genres: ["Cine Mexicano", "Cine de Oro", "Comedia", "Crimen"], subgenres: ["Comedia Mexicana", "Juicios / Legal", "Clásicos de Culto"], platforms: ["ViX", "Pluto TV", "Claro Video"], colors: ["#2D2A24", "#15171F"], synopsis: "Un malentendido entre un perro rabioso y una herencia desata uno de los juicios más hilarantes de la Época de Oro protagonizado por Cantinflas." },
+      { id: 33, title: "Nosotros los Pobres", originalTitle: "Nosotros los pobres", isSpanish: true, year: 1948, decade: "PRE70", runtime: 125, score: 94, director: "Ismael Rodríguez", genres: ["Cine Mexicano", "Cine de Oro", "Drama", "Musical"], subgenres: ["Drama Familiar", "Clásicos de Culto"], platforms: ["ViX", "Prime Video"], colors: ["#2C2725", "#14161E"], synopsis: "Pepe el Toro y los habitantes de una vecindad de la Ciudad de México enfrentan injusticias y tragedias unidos por la solidaridad." },
+      { id: 34, title: "Los Olvidados", originalTitle: "Los olvidados", isSpanish: true, year: 1950, decade: "PRE70", runtime: 85, score: 97, director: "Luis Buñuel", genres: ["Cine Mexicano", "Cine de Oro", "Drama", "Crimen"], subgenres: ["Coming-of-Age / Juventud", "Clásicos de Culto"], platforms: ["ViX", "Canela.TV"], colors: ["#26282E", "#12141A"], synopsis: "Obra maestra de Luis Buñuel sobre un grupo de jóvenes marginados que luchan por sobrevivir en los barrios bajos de la Ciudad de México." },
+      { id: 35, title: "El Ángel Exterminador", originalTitle: "El ángel exterminador", isSpanish: true, year: 1962, decade: "PRE70", runtime: 95, score: 95, director: "Luis Buñuel", genres: ["Cine Mexicano", "Cine de Oro", "Drama", "Misterio", "Fantasía"], subgenres: ["Drama Psicológico", "Clásicos de Culto"], platforms: ["ViX", "Canela.TV"], colors: ["#292833", "#14151D"], synopsis: "Tras una elegante cena en una mansión, los invitados descubren que por alguna fuerza inexplicable son incapaces de cruzar la puerta para salir." },
+      { id: 36, title: "Amores Perros", originalTitle: "Amores perros", isSpanish: true, year: 2000, decade: "2000s", runtime: 154, score: 96, director: "Alejandro González Iñárritu", genres: ["Cine Mexicano", "Drama", "Suspenso / Thriller", "Crimen"], subgenres: ["Cine Independiente", "Clásicos de Culto"], platforms: ["Netflix", "ViX"], colors: ["#362422", "#14161D"], synopsis: "Un violento accidente automovilístico en la Ciudad de México entrelaza las vidas de tres personas de distintos estratos sociales." },
+      { id: 37, title: "Roma", originalTitle: "Roma", isSpanish: true, year: 2018, decade: "2010s", runtime: 135, score: 96, director: "Alfonso Cuarón", genres: ["Cine Mexicano", "Drama", "Histórica"], subgenres: ["Drama Familiar"], platforms: ["Netflix"], colors: ["#292B33", "#13151B"], synopsis: "Retrato íntimo de la vida de Cleo, una trabajadora doméstica de origen mixteco en una familia de clase media en la Ciudad de México de los años 70." },
+      { id: 38, title: "Y Tu Mamá También", originalTitle: "Y tu mamá también", isSpanish: true, year: 2001, decade: "2000s", runtime: 106, score: 93, director: "Alfonso Cuarón", genres: ["Cine Mexicano", "Drama", "Comedia"], subgenres: ["Road Trip / Viaje en Carretera", "Coming-of-Age / Juventud"], platforms: ["ViX", "Prime Video"], colors: ["#22353B", "#141821"], synopsis: "Dos amigos adolescentes emprenden un viaje por carretera hacia una playa paradisíaca en Oaxaca acompañados de una mujer mayor." },
+      { id: 39, title: "No Se Aceptan Devoluciones", originalTitle: "No se aceptan devoluciones", isSpanish: true, year: 2013, decade: "2010s", runtime: 122, score: 85, director: "Eugenio Derbez", genres: ["Cine Mexicano", "Comedia", "Drama", "Familiar"], subgenres: ["Comedia Mexicana", "Drama Familiar"], platforms: ["ViX", "Netflix", "Prime Video"], colors: ["#233445", "#151924"], synopsis: "Un soltero irresponsable de Acapulco ve transformada su vida cuando una antigua conquista deja a su bebé en la puerta de su casa." },
+      { id: 40, title: "Nosotros los Nobles", originalTitle: "Nosotros los Nobles", isSpanish: true, year: 2013, decade: "2010s", runtime: 108, score: 86, director: "Gary Alazraki", genres: ["Cine Mexicano", "Comedia"], subgenres: ["Comedia Mexicana", "Drama Familiar"], platforms: ["Netflix", "Max", "ViX"], colors: ["#24333D", "#151822"], synopsis: "Un empresario millonario finge estar en bancarrota para dar una lección de humildad y trabajo a sus tres hijos consentidos." },
+      { id: 41, title: "Ya No Estoy Aquí", originalTitle: "Ya no estoy aquí", isSpanish: true, year: 2019, decade: "2010s", runtime: 112, score: 92, director: "Fernando Frías", genres: ["Cine Mexicano", "Drama", "Musical"], subgenres: ["Coming-of-Age / Juventud", "Cine Independiente"], platforms: ["Netflix"], colors: ["#232E3D", "#131720"], synopsis: "Tras un malentendido con un grupo criminal en Monterrey, el líder de una pandilla amante de la cumbia rebajada debe migrar a Nueva York." },
+      { id: 42, title: "El Infierno", originalTitle: "El infierno", isSpanish: true, year: 2010, decade: "2010s", runtime: 145, score: 91, director: "Luis Estrada", genres: ["Cine Mexicano", "Comedia", "Crimen", "Drama"], subgenres: ["Comedia Negra", "Parodia / Sátira"], platforms: ["Netflix", "ViX"], colors: ["#3A261E", "#15161D"], synopsis: "Deportado de Estados Unidos tras veinte años, un hombre regresa a su pueblo natal en el norte de México y se ve envuelto en la violencia." },
+      { id: 43, title: "La Ley de Herodes", originalTitle: "La ley de Herodes", isSpanish: true, year: 1999, decade: "90s", runtime: 120, score: 92, director: "Luis Estrada", genres: ["Cine Mexicano", "Comedia", "Crimen"], subgenres: ["Comedia Negra", "Parodia / Sátira", "Comedia Mexicana"], platforms: ["Netflix", "ViX"], colors: ["#382B1E", "#15171F"], synopsis: "Sátira política sobre un hombre ingenuo nombrado alcalde interino de un remoto pueblo mexicano que termina corrompido por el poder." },
+      { id: 44, title: "Tizoc: Amor Indio", originalTitle: "Tizoc", isSpanish: true, year: 1957, decade: "PRE70", runtime: 109, score: 89, director: "Ismael Rodríguez", genres: ["Cine Mexicano", "Cine de Oro", "Drama", "Romance"], subgenres: ["Clásicos de Culto"], platforms: ["ViX", "Claro Video"], colors: ["#2E2924", "#151720"], synopsis: "En la sierra de Oaxaca, un indígena humilde interpreta la llegada de una mujer de ciudad como la reencarnación de la Virgen." },
+      { id: 45, title: "Dos Tipos de Cuidado", originalTitle: "Dos tipos de cuidado", isSpanish: true, year: 1953, decade: "PRE70", runtime: 112, score: 92, director: "Ismael Rodríguez", genres: ["Cine Mexicano", "Cine de Oro", "Comedia", "Musical", "Romance"], subgenres: ["Comedia Mexicana", "Amistad y Camaradería", "Clásicos de Culto"], platforms: ["ViX", "Prime Video"], colors: ["#362A22", "#161822"], synopsis: "Pedro Infante y Jorge Negrete protagonizan este duelo musical y cómico sobre dos grandes amigos separados por un malentendido amoroso." },
+      { id: 46, title: "El Callejón de los Milagros", originalTitle: "El callejón de los milagros", isSpanish: true, year: 1995, decade: "90s", runtime: 140, score: 90, director: "Jorge Fons", genres: ["Cine Mexicano", "Drama", "Romance"], subgenres: ["Drama Familiar", "Clásicos de Culto"], platforms: ["ViX", "Prime Video"], colors: ["#332428", "#151720"], synopsis: "Adaptación de la novela de Naguib Mahfuz ambientada en el Centro Histórico de la Ciudad de México narrada desde cuatro perspectivas." },
+      { id: 47, title: "La Leyenda de la Nahuala", originalTitle: "La leyenda de la Nahuala", isSpanish: true, year: 2007, decade: "2000s", runtime: 84, score: 82, director: "Ricardo Arnaiz", genres: ["Cine Mexicano", "Animación", "Aventura", "Familiar"], subgenres: ["Día de Muertos", "Fantasmas / Paranormal"], platforms: ["ViX", "Prime Video"], colors: ["#2C233D", "#151824"], synopsis: "En la Puebla de 1807, un niño asustadizo debe rescatar a su hermano mayor de una vieja casona embrujada en plena noche de Día de Muertos." },
+      { id: 48, title: "Sueño en Otro Idioma", originalTitle: "Sueño en otro idioma", isSpanish: true, year: 2017, decade: "2010s", runtime: 103, score: 90, director: "Ernesto Contreras", genres: ["Cine Mexicano", "Drama", "Misterio"], subgenres: ["Cine Independiente"], platforms: ["ViX", "Prime Video"], colors: ["#1F352E", "#131720"], synopsis: "Un joven lingüista viaja a la selva veracruzana para grabar una lengua indígena milenaria, pero sus dos últimos hablantes llevan cincuenta años sin hablarse." },
+
+      // --- CIENCIA FICCIÓN Y FANTASÍA (16) ---
+      { id: 49, title: "Interestelar", originalTitle: "Interstellar", isSpanish: false, year: 2014, decade: "2010s", runtime: 169, score: 96, director: "Christopher Nolan", genres: ["Ciencia Ficción", "Drama", "Aventura"], subgenres: ["Ópera Espacial", "Viajes en el Tiempo", "Drama Familiar"], platforms: ["Max", "Prime Video"], colors: ["#1E2B3D", "#11151F"], synopsis: "Un equipo de exploradores viaja a través de un agujero de gusano en el espacio para asegurar la supervivencia de la humanidad." },
+      { id: 50, title: "El Origen", originalTitle: "Inception", isSpanish: false, year: 2010, decade: "2010s", runtime: 148, score: 95, director: "Christopher Nolan", genres: ["Ciencia Ficción", "Acción", "Suspenso / Thriller"], subgenres: ["Atracos / Robos Perfectos", "Drama Psicológico"], platforms: ["Max", "Prime Video"], colors: ["#1E2D3B", "#12151E"], synopsis: "Un ladrón que roba secretos corporativos infiltrándose en el subconsciente recibe el encargo inverso: implantar una idea en la mente de un heredero." },
+      { id: 51, title: "Volver al Futuro", originalTitle: "Back to the Future", isSpanish: false, year: 1985, decade: "80s", runtime: 116, score: 95, director: "Robert Zemeckis", genres: ["Ciencia Ficción", "Aventura", "Comedia"], subgenres: ["Viajes en el Tiempo", "Clásicos de Culto"], platforms: ["Prime Video", "Netflix", "Apple TV+"], colors: ["#22324A", "#151824"], synopsis: "El adolescente Marty McFly viaja accidentalmente treinta años al pasado en un DeLorean modificado por su excéntrico amigo el Doc Brown." },
+      { id: 52, title: "Matrix", originalTitle: "The Matrix", isSpanish: false, year: 1999, decade: "90s", runtime: 136, score: 95, director: "Lana Wachowski, Lilly Wachowski", genres: ["Ciencia Ficción", "Acción"], subgenres: ["Cyberpunk / Futurista", "Distopía", "Artes Marciales", "Clásicos de Culto"], platforms: ["Max", "Prime Video"], colors: ["#1B3329", "#11151B"], synopsis: "Un programador descubre que la realidad que percibe es una simulación creada por máquinas inteligentes y se une a la rebelión." },
+      { id: 53, title: "Blade Runner 2049", originalTitle: "Blade Runner 2049", isSpanish: false, year: 2017, decade: "2010s", runtime: 164, score: 92, director: "Denis Villeneuve", genres: ["Ciencia Ficción", "Misterio", "Noir / Cine Negro"], subgenres: ["Cyberpunk / Futurista", "Distopía", "Inteligencia Artificial"], platforms: ["Netflix", "Max"], colors: ["#3A2820", "#161B26"], synopsis: "Un joven blade runner descubre un secreto enterrado hace décadas que lo lleva a buscar al desaparecido Rick Deckard." },
+      { id: 54, title: "Duna: Parte Dos", originalTitle: "Dune: Part Two", isSpanish: false, year: 2024, decade: "2020s", runtime: 166, score: 95, director: "Denis Villeneuve", genres: ["Ciencia Ficción", "Aventura", "Drama"], subgenres: ["Ópera Espacial", "Alta Fantasía"], platforms: ["Max"], colors: ["#3E2C1E", "#161720"], synopsis: "Paul Atreides se une a Chani y a los Fremen mientras busca venganza contra los conspiradores que destruyeron a su familia." },
+      { id: 55, title: "La Llegada", originalTitle: "Arrival", isSpanish: false, year: 2016, decade: "2010s", runtime: 116, score: 94, director: "Denis Villeneuve", genres: ["Ciencia Ficción", "Drama", "Misterio"], subgenres: ["Extraterrestres / Ovnis", "Viajes en el Tiempo"], platforms: ["Paramount+", "Prime Video"], colors: ["#242B36", "#13161F"], synopsis: "Cuando doce misteriosas naves extraterrestres aterrizan alrededor del mundo, una lingüista es reclutada para descifrar su lenguaje." },
+      { id: 56, title: "Ex Machina", originalTitle: "Ex Machina", isSpanish: false, year: 2014, decade: "2010s", runtime: 108, score: 91, director: "Alex Garland", genres: ["Ciencia Ficción", "Suspenso / Thriller", "Drama"], subgenres: ["Inteligencia Artificial", "Drama Psicológico"], platforms: ["Max", "Prime Video"], colors: ["#23323B", "#13171F"], synopsis: "Un joven programador es seleccionado para evaluar las capacidades humanas de una sofisticada inteligencia artificial con apariencia femenina." },
+      { id: 57, title: "Ella", originalTitle: "Her", isSpanish: false, year: 2013, decade: "2010s", runtime: 126, score: 92, director: "Spike Jonze", genres: ["Ciencia Ficción", "Romance", "Drama"], subgenres: ["Inteligencia Artificial", "Cine Independiente"], platforms: ["Prime Video", "Max"], colors: ["#3D2426", "#181A24"], synopsis: "En un futuro cercano en Los Ángeles, un escritor solitario desarrolla una profunda relación afectiva con un avanzado sistema operativo." },
+      { id: 58, title: "El Laberinto del Fauno", originalTitle: "El laberinto del fauno", isSpanish: true, year: 2006, decade: "2000s", runtime: 118, score: 95, director: "Guillermo del Toro", genres: ["Fantasía", "Drama", "Bélico / Guerra"], subgenres: ["Alta Fantasía", "Cine Mexicano"], platforms: ["Netflix", "ViX"], colors: ["#1F2E36", "#13161E"], synopsis: "En la España de 1944, una niña fascinada por los cuentos de hadas descubre un antiguo laberinto gobernado por un misterioso fauno." },
+      { id: 59, title: "El Señor de los Anillos: La Comunidad del Anillo", originalTitle: "The Lord of the Rings: The Fellowship of the Ring", isSpanish: false, year: 2001, decade: "2000s", runtime: 178, score: 96, director: "Peter Jackson", genres: ["Fantasía", "Aventura", "Acción"], subgenres: ["Alta Fantasía", "Amistad y Camaradería"], platforms: ["Max", "Prime Video"], colors: ["#243326", "#151821"], synopsis: "Un joven hobbit de la Comarca hereda un anillo de poder oscuro y emprende un peligroso viaje hacia el Monte del Destino para destruirlo." },
+      { id: 60, title: "Harry Potter y el Prisionero de Azkaban", originalTitle: "Harry Potter and the Prisoner of Azkaban", isSpanish: false, year: 2004, decade: "2000s", runtime: 142, score: 92, director: "Alfonso Cuarón", genres: ["Fantasía", "Aventura", "Familiar", "Misterio"], subgenres: ["Alta Fantasía", "Viajes en el Tiempo", "Coming-of-Age / Juventud"], platforms: ["Max"], colors: ["#202A3A", "#131620"], synopsis: "En su tercer año en Hogwarts, Harry Potter se enfrenta a los temibles dementores y descubre la verdad sobre un fugitivo de Azkaban." },
+      { id: 61, title: "Todo en Todas Partes al Mismo Tiempo", originalTitle: "Everything Everywhere All at Once", isSpanish: false, year: 2022, decade: "2020s", runtime: 139, score: 94, director: "Daniel Kwan, Daniel Scheinert", genres: ["Ciencia Ficción", "Aventura", "Comedia", "Acción"], subgenres: ["Artes Marciales", "Drama Familiar", "Cine Independiente"], platforms: ["Prime Video", "Max"], colors: ["#2E233D", "#161824"], synopsis: "Una inmigrante dueña de una lavandería se ve arrastrada a una aventura multiversal donde debe conectar con vidas paralelas para salvar el mundo." },
+      { id: 62, title: "Misión Rescate", originalTitle: "The Martian", isSpanish: false, year: 2015, decade: "2010s", runtime: 144, score: 91, director: "Ridley Scott", genres: ["Ciencia Ficción", "Aventura", "Drama"], subgenres: ["Supervivencia Extrema", "Ópera Espacial"], platforms: ["Disney+"], colors: ["#3D261D", "#171822"], synopsis: "Dado por muerto tras una tormenta en Marte, un astronauta debe usar su ingenio científico para sobrevivir y enviar una señal a la Tierra." },
+      { id: 63, title: "Eterno Resplandor de una Mente sin Recuerdos", originalTitle: "Eternal Sunshine of the Spotless Mind", isSpanish: false, year: 2004, decade: "2000s", runtime: 108, score: 94, director: "Michel Gondry", genres: ["Ciencia Ficción", "Romance", "Drama"], subgenres: ["Cine Independiente", "Drama Psicológico"], platforms: ["Prime Video", "Apple TV+"], colors: ["#223042", "#141721"], synopsis: "Tras una dolorosa ruptura, una pareja se somete a un procedimiento médico para borrar todos los recuerdos que tienen el uno del otro." },
+      { id: 64, title: "Terminator 2: El Juicio Final", originalTitle: "Terminator 2: Judgment Day", isSpanish: false, year: 1991, decade: "90s", runtime: 137, score: 95, director: "James Cameron", genres: ["Ciencia Ficción", "Acción", "Suspenso / Thriller"], subgenres: ["Viajes en el Tiempo", "Inteligencia Artificial", "Clásicos de Culto"], platforms: ["Pluto TV", "Mercado Play", "Prime Video"], colors: ["#202C3D", "#12151E"], synopsis: "Un cyborg reprogramado es enviado desde el futuro para proteger al joven John Connor de un exterminador avanzado de metal líquido." },
+
+      // --- ACCIÓN, AVENTURA Y SUSPENSO (18) ---
+      { id: 65, title: "Batman: El Caballero de la Noche", originalTitle: "The Dark Knight", isSpanish: false, year: 2008, decade: "2000s", runtime: 152, score: 97, director: "Christopher Nolan", genres: ["Acción", "Crimen", "Drama", "Suspenso / Thriller"], subgenres: ["Superhéroes", "Policiaca"], platforms: ["Max", "Prime Video"], colors: ["#1D2533", "#11131A"], synopsis: "Batman, el teniente Gordon y el fiscal Harvey Dent unen fuerzas en Ciudad Gótica, pero el caos desatado por el Joker pone a prueba sus límites." },
+      { id: 66, title: "Top Gun: Maverick", originalTitle: "Top Gun: Maverick", isSpanish: false, year: 2022, decade: "2020s", runtime: 130, score: 93, director: "Joseph Kosinski", genres: ["Acción", "Drama"], subgenres: ["Supervivencia Extrema"], platforms: ["Paramount+", "Netflix", "Mercado Play"], colors: ["#263142", "#141720"], synopsis: "Tras más de treinta años de servicio como aviador naval, Pete 'Maverick' Mitchell entrena a un grupo de graduados para una misión imposible." },
+      { id: 67, title: "Mad Max: Furia en el Camino", originalTitle: "Mad Max: Fury Road", isSpanish: false, year: 2015, decade: "2010s", runtime: 120, score: 95, director: "George Miller", genres: ["Acción", "Aventura", "Ciencia Ficción"], subgenres: ["Posapocalíptica", "Supervivencia Extrema"], platforms: ["Max", "Prime Video"], colors: ["#3E281B", "#16171F"], synopsis: "En un páramo desértico posapocalíptico, Max se une a la emperatriz Furiosa para huir de un tirano en una persecución implacable." },
+      { id: 68, title: "Gladiador", originalTitle: "Gladiator", isSpanish: false, year: 2000, decade: "2000s", runtime: 155, score: 94, director: "Ridley Scott", genres: ["Acción", "Drama", "Histórica", "Aventura"], subgenres: ["Clásicos de Culto"], platforms: ["Netflix", "Paramount+", "Prime Video"], colors: ["#3B2B1E", "#161720"], synopsis: "Un general romano traicionado y reducido a la esclavitud asciende en la arena del Coliseo para vengar el asesinato de su familia." },
+      { id: 69, title: "John Wick: Otro Día para Matar", originalTitle: "John Wick", isSpanish: false, year: 2014, decade: "2010s", runtime: 101, score: 89, director: "Chad Stahelski", genres: ["Acción", "Suspenso / Thriller", "Crimen"], subgenres: ["Artes Marciales", "Mafia y Gánsteres"], platforms: ["Prime Video", "Mercado Play", "Netflix"], colors: ["#202636", "#12141C"], synopsis: "Un legendario exasesino a sueldo regresa al submundo criminal de Nueva York después de que unos mafiosos destruyan lo último que le quedaba de su esposa." },
+      { id: 70, title: "Entre Navajas y Secretos", originalTitle: "Knives Out", isSpanish: false, year: 2019, decade: "2010s", runtime: 130, score: 93, director: "Rian Johnson", genres: ["Misterio", "Comedia", "Crimen", "Suspenso / Thriller"], subgenres: ["Crimen Real / Detectives", "Comedia Negra"], platforms: ["Prime Video", "Netflix"], colors: ["#382620", "#161822"], synopsis: "El detective Benoit Blanc investiga la misteriosa muerte de un célebre novelista de crimen en su mansión rodeado de su excéntrica familia." },
+      { id: 71, title: "Parásitos", originalTitle: "Gisaengchung", isSpanish: false, year: 2019, decade: "2010s", runtime: 132, score: 97, director: "Bong Joon-ho", genres: ["Suspenso / Thriller", "Drama", "Comedia"], subgenres: ["Comedia Negra", "Drama Psicológico"], platforms: ["Max", "Prime Video", "Netflix"], colors: ["#1F2E2A", "#12151C"], synopsis: "Todos los miembros de la familia Kim, desempleados, se infiltran uno a uno como trabajadores en la lujosa residencia de la adinerada familia Park." },
+      { id: 72, title: "Seven: Pecados Capitales", originalTitle: "Se7en", isSpanish: false, year: 1995, decade: "90s", runtime: 127, score: 94, director: "David Fincher", genres: ["Crimen", "Misterio", "Suspenso / Thriller", "Noir / Cine Negro"], subgenres: ["Crimen Real / Detectives", "Policiaca"], platforms: ["Max", "Prime Video"], colors: ["#282624", "#12141A"], synopsis: "Dos detectives de homicidios siguen la pista de un meticuloso asesino que escenifica sus crímenes basándose en los siete pecados capitales." },
+      { id: 73, title: "La Isla Siniestra", originalTitle: "Shutter Island", isSpanish: false, year: 2010, decade: "2010s", runtime: 138, score: 90, director: "Martin Scorsese", genres: ["Misterio", "Suspenso / Thriller", "Drama"], subgenres: ["Drama Psicológico", "Crimen Real / Detectives"], platforms: ["Netflix", "Paramount+", "Mercado Play"], colors: ["#1E2933", "#12151C"], synopsis: "En 1954, un alguacil federal investiga la desaparición de una paciente en un hospital psiquiátrico aislado en una isla azotada por un huracán." },
+      { id: 74, title: "Perdida", originalTitle: "Gone Girl", isSpanish: false, year: 2014, decade: "2010s", runtime: 149, score: 91, director: "David Fincher", genres: ["Suspenso / Thriller", "Misterio", "Drama"], subgenres: ["Drama Psicológico", "Crimen Real / Detectives"], platforms: ["Disney+", "Prime Video"], colors: ["#232B38", "#13161E"], synopsis: "Cuando su esposa desaparece el día de su quinto aniversario de bodas, la presión mediática y policial convierte al marido en el principal sospechoso." },
+      { id: 75, title: "Sueño de Fuga", originalTitle: "The Shawshank Redemption", isSpanish: false, year: 1994, decade: "90s", runtime: 142, score: 98, director: "Frank Darabont", genres: ["Drama", "Crimen"], subgenres: ["Amistad y Camaradería", "Clásicos de Culto"], platforms: ["Max", "Prime Video"], colors: ["#242B38", "#13151D"], synopsis: "Condenado injustamente a cadena perpetua en la prisión de Shawshank, un banquero forja una amistad duradera mientras mantiene viva la esperanza." },
+      { id: 76, title: "El Padrino", originalTitle: "The Godfather", isSpanish: false, year: 1972, decade: "70s", runtime: 175, score: 98, director: "Francis Ford Coppola", genres: ["Crimen", "Drama"], subgenres: ["Mafia y Gánsteres", "Drama Familiar", "Clásicos de Culto"], platforms: ["Paramount+", "Netflix", "Mercado Play"], colors: ["#2E221D", "#121319"], synopsis: "El patriarca de una dinastía del crimen organizado en Nueva York transfiere el control de su imperio clandestino a su reacio hijo menor." },
+      { id: 77, title: "Pulp Fiction: Tiempos Violentos", originalTitle: "Pulp Fiction", isSpanish: false, year: 1994, decade: "90s", runtime: 154, score: 96, director: "Quentin Tarantino", genres: ["Crimen", "Drama", "Comedia", "Cine de Culto"], subgenres: ["Comedia Negra", "Mafia y Gánsteres", "Clásicos de Culto"], platforms: ["Paramount+", "Mercado Play", "Prime Video"], colors: ["#382422", "#14161D"], synopsis: "Las vidas de dos sicarios, un boxeador, la esposa de un gánster y dos bandidos se entrelazan en cuatro relatos de violencia y redención." },
+      { id: 78, title: "Whiplash: Música y Obsesión", originalTitle: "Whiplash", isSpanish: false, year: 2014, decade: "2010s", runtime: 106, score: 95, director: "Damien Chazelle", genres: ["Drama", "Musical"], subgenres: ["Conciertos y Música", "Drama Psicológico"], platforms: ["Netflix", "Max"], colors: ["#36281E", "#13151B"], synopsis: "Un joven y ambicioso baterista de jazz en un conservatorio de élite es llevado al límite por un implacable director de orquesta." },
+      { id: 79, title: "Oppenheimer", originalTitle: "Oppenheimer", isSpanish: false, year: 2023, decade: "2020s", runtime: 180, score: 95, director: "Christopher Nolan", genres: ["Biografía", "Drama", "Histórica", "Suspenso / Thriller"], subgenres: ["Basada en Hechos Reales"], platforms: ["Max", "Prime Video"], colors: ["#3D261B", "#14161E"], synopsis: "La historia del físico estadounidense J. Robert Oppenheimer y su papel decisivo en el desarrollo de las primeras armas nucleares." },
+      { id: 80, title: "Parque Jurásico", originalTitle: "Jurassic Park", isSpanish: false, year: 1993, decade: "90s", runtime: 127, score: 94, director: "Steven Spielberg", genres: ["Aventura", "Ciencia Ficción", "Suspenso / Thriller"], subgenres: ["Supervivencia Extrema", "Clásicos de Culto"], platforms: ["Prime Video", "Netflix", "Max"], colors: ["#1F3528", "#141820"], synopsis: "Un multimillonario invita a un grupo de científicos a recorrer un parque temático en una isla poblada por dinosaurios clonados." },
+      { id: 81, title: "Indiana Jones: En Busca del Arca Perdida", originalTitle: "Raiders of the Lost Ark", isSpanish: false, year: 1981, decade: "80s", runtime: 115, score: 94, director: "Steven Spielberg", genres: ["Aventura", "Acción"], subgenres: ["Clásicos de Culto"], platforms: ["Disney+", "Paramount+"], colors: ["#3A2B1D", "#161820"], synopsis: "En 1936, el arqueólogo Indiana Jones es contratado por el gobierno para encontrar el Arca de la Alianza antes que las fuerzas nazis." },
+      { id: 82, title: "1917", originalTitle: "1917", isSpanish: false, year: 2019, decade: "2010s", runtime: 119, score: 92, director: "Sam Mendes", genres: ["Bélico / Guerra", "Drama", "Acción", "Histórica"], subgenres: ["Supervivencia Extrema"], platforms: ["Prime Video", "Netflix"], colors: ["#282C26", "#13161B"], synopsis: "En el apogeo de la Primera Guerra Mundial, dos jóvenes soldados británicos reciben la misión de cruzar territorio enemigo para entregar un mensaje vital." },
+
+      // --- ANIMACIÓN Y FAMILIAR (14) ---
+      { id: 83, title: "Coco", originalTitle: "Coco", isSpanish: false, year: 2017, decade: "2010s", runtime: 105, score: 95, director: "Lee Unkrich, Adrián Molina", genres: ["Animación", "Familiar", "Fantasía", "Musical"], subgenres: ["Día de Muertos", "Drama Familiar"], platforms: ["Disney+"], colors: ["#3B243D", "#191B29"], synopsis: "A pesar de la prohibición musical de su familia, el joven Miguel sueña con convertirse en músico y se adentra en la colorida Tierra de los Muertos." },
+      { id: 84, title: "El Libro de la Vida", originalTitle: "The Book of Life", isSpanish: false, year: 2014, decade: "2010s", runtime: 95, score: 87, director: "Jorge R. Gutiérrez", genres: ["Animación", "Aventura", "Familiar", "Fantasía", "Romance"], subgenres: ["Día de Muertos", "Musical"], platforms: ["Disney+"], colors: ["#3D222B", "#1A1826"], synopsis: "Manolo, un joven torero con corazón de músico, emprende un viaje mágico por tres mundos fantásticos en el marco del Día de Muertos." },
+      { id: 85, title: "Spider-Man: Un Nuevo Universo", originalTitle: "Spider-Man: Into the Spider-Verse", isSpanish: false, year: 2018, decade: "2010s", runtime: 117, score: 96, director: "Bob Persichetti, Peter Ramsey", genres: ["Animación", "Acción", "Aventura", "Ciencia Ficción"], subgenres: ["Superhéroes", "Coming-of-Age / Juventud"], platforms: ["Disney+", "Netflix"], colors: ["#331F36", "#161B29"], synopsis: "El adolescente Miles Morales se convierte en el nuevo Spider-Man de su realidad y debe unirse a héroes arácnidos de otras dimensiones." },
+      { id: 86, title: "El Viaje de Chihiro", originalTitle: "Sen to Chihiro no kamikakushi", isSpanish: false, year: 2001, decade: "2000s", runtime: 125, score: 97, director: "Hayao Miyazaki", genres: ["Animación", "Aventura", "Familiar", "Fantasía"], subgenres: ["Alta Fantasía", "Clásicos de Culto"], platforms: ["Netflix"], colors: ["#243342", "#141822"], synopsis: "Durante una mudanza, una niña de diez años entra en un mundo gobernado por espíritus y brujas donde debe trabajar para liberar a sus padres." },
+      { id: 87, title: "Toy Story", originalTitle: "Toy Story", isSpanish: false, year: 1995, decade: "90s", runtime: 81, score: 96, director: "John Lasseter", genres: ["Animación", "Comedia", "Familiar", "Aventura"], subgenres: ["Amistad y Camaradería", "Clásicos de Culto"], platforms: ["Disney+"], colors: ["#22344A", "#151924"], synopsis: "El vaquero Woody siente amenazado su lugar como juguete favorito de Andy tras la llegada del moderno guardián espacial Buzz Lightyear." },
+      { id: 88, title: "Shrek", originalTitle: "Shrek", isSpanish: false, year: 2001, decade: "2000s", runtime: 90, score: 92, director: "Andrew Adamson, Vicky Jenson", genres: ["Animación", "Comedia", "Aventura", "Fantasía", "Familiar"], subgenres: ["Parodia / Sátira", "Amistad y Camaradería"], platforms: ["Netflix", "Prime Video"], colors: ["#243826", "#15191E"], synopsis: "Un ogro solitario ve invadido su pantano por criaturas de cuentos de hadas y acepta rescatar a una princesa para recuperar su tranquilidad." },
+      { id: 89, title: "WALL-E", originalTitle: "WALL-E", isSpanish: false, year: 2008, decade: "2000s", runtime: 98, score: 95, director: "Andrew Stanton", genres: ["Animación", "Ciencia Ficción", "Familiar", "Romance"], subgenres: ["Posapocalíptica", "Inteligencia Artificial"], platforms: ["Disney+"], colors: ["#38291D", "#151924"], synopsis: "En un futuro lejano donde la Tierra ha quedado cubierta de basura, un pequeño robot compactador se embarca en una aventura espacial por amor." },
+      { id: 90, title: "Ratatouille", originalTitle: "Ratatouille", isSpanish: false, year: 2007, decade: "2000s", runtime: 111, score: 94, director: "Brad Bird", genres: ["Animación", "Comedia", "Familiar"], subgenres: ["Amistad y Camaradería"], platforms: ["Disney+"], colors: ["#2C2638", "#161822"], synopsis: "Una rata con un extraordinario sentido del olfato y talento culinario forma una insólita alianza con un joven lavaplatos en un restaurante de París." },
+      { id: 91, title: "Intensamente", originalTitle: "Inside Out", isSpanish: false, year: 2015, decade: "2010s", runtime: 95, score: 94, director: "Pete Docter", genres: ["Animación", "Comedia", "Drama", "Familiar"], subgenres: ["Drama Familiar", "Coming-of-Age / Juventud"], platforms: ["Disney+"], colors: ["#262E45", "#161824"], synopsis: "Alegría, Tristeza, Furia, Temor y Desagrado guían desde el cuartel general las emociones de una niña de once años que se muda a San Francisco." },
+      { id: 92, title: "El Gigante de Hierro", originalTitle: "The Iron Giant", isSpanish: false, year: 1999, decade: "90s", runtime: 86, score: 93, director: "Brad Bird", genres: ["Animación", "Ciencia Ficción", "Aventura", "Familiar"], subgenres: ["Amistad y Camaradería", "Extraterrestres / Ovnis", "Clásicos de Culto"], platforms: ["Max", "Prime Video"], colors: ["#222F3D", "#131720"], synopsis: "En plena Guerra Fría en 1957, un niño de nueve años se hace amigo de un gigantesco robot alienígena de buen corazón." },
+      { id: 93, title: "Cómo Entrenar a tu Dragón", originalTitle: "How to Train Your Dragon", isSpanish: false, year: 2010, decade: "2010s", runtime: 98, score: 93, director: "Dean DeBlois, Chris Sanders", genres: ["Animación", "Aventura", "Familiar", "Fantasía"], subgenres: ["Amistad y Camaradería", "Coming-of-Age / Juventud"], platforms: ["Netflix", "Prime Video"], colors: ["#1F303D", "#131720"], synopsis: "Un joven vikingo poco convencional desafía las tradiciones de su tribu al hacerse amigo de un temido dragón Furia Nocturna." },
+      { id: 94, title: "Paddington 2", originalTitle: "Paddington 2", isSpanish: false, year: 2017, decade: "2010s", runtime: 103, score: 96, director: "Paul King", genres: ["Comedia", "Familiar", "Aventura"], subgenres: ["Drama Familiar"], platforms: ["Netflix", "Prime Video"], colors: ["#243145", "#171822"], synopsis: "El encantador oso Paddington realiza diversos trabajos para comprar un libro antiguo para su tía Lucy, hasta que el ejemplar es robado." },
+      { id: 95, title: "El Cadáver de la Novia", originalTitle: "Corpse Bride", isSpanish: false, year: 2005, decade: "2000s", runtime: 77, score: 88, director: "Tim Burton, Mike Johnson", genres: ["Animación", "Fantasía", "Romance", "Musical"], subgenres: ["Día de Muertos", "Halloween / Brujas"], platforms: ["Max", "Prime Video"], colors: ["#202A3B", "#13151E"], synopsis: "Un tímido novio practica sus votos matrimoniales en un bosque sombrío y despierta accidentalmente a una novia fallecida." },
+      { id: 96, title: "Coraline y la Puerta Secreta", originalTitle: "Coraline", isSpanish: false, year: 2009, decade: "2000s", runtime: 100, score: 91, director: "Henry Selick", genres: ["Animación", "Fantasía", "Misterio", "Familiar"], subgenres: ["Halloween / Brujas", "Sobrenatural"], platforms: ["Prime Video", "Apple TV+"], colors: ["#242640", "#13141E"], synopsis: "Una niña curiosa descubre una puerta secreta en su nueva casa que conduce a una versión aparentemente perfecta pero siniestra de su vida." },
+
+      // --- TERROR, MISTERIO Y SOBRENATURAL (12) ---
+      { id: 97, title: "El Conjuro", originalTitle: "The Conjuring", isSpanish: false, year: 2013, decade: "2010s", runtime: 112, score: 89, director: "James Wan", genres: ["Terror", "Misterio", "Suspenso / Thriller"], subgenres: ["Fantasmas / Paranormal", "Basada en Hechos Reales", "Sobrenatural"], platforms: ["Max", "Netflix"], colors: ["#26242E", "#121318"], synopsis: "Los investigadores paranormales Ed y Lorraine Warren acuden a ayudar a una familia aterrorizada por una presencia oscura en su granja." },
+      { id: 98, title: "¡Huye!", originalTitle: "Get Out", isSpanish: false, year: 2017, decade: "2010s", runtime: 104, score: 94, director: "Jordan Peele", genres: ["Terror", "Misterio", "Suspenso / Thriller"], subgenres: ["Terror Psicológico"], platforms: ["Netflix", "Prime Video"], colors: ["#1E2B33", "#12141A"], synopsis: "Un joven fotógrafo descubre una inquietante verdad cuando visita la finca familiar de su novia durante un fin de semana." },
+      { id: 99, title: "Un Lugar en Silencio", originalTitle: "A Quiet Place", isSpanish: false, year: 2018, decade: "2010s", runtime: 90, score: 91, director: "John Krasinski", genres: ["Terror", "Ciencia Ficción", "Suspenso / Thriller", "Drama"], subgenres: ["Supervivencia Extrema", "Posapocalíptica"], platforms: ["Paramount+", "Netflix", "Mercado Play"], colors: ["#242B2D", "#121519"], synopsis: "En un mundo invadido por criaturas ciegas con un oído ultrasensible, una familia debe vivir en absoluto silencio para sobrevivir." },
+      { id: 100, title: "El Resplandor", originalTitle: "The Shining", isSpanish: false, year: 1980, decade: "80s", runtime: 146, score: 95, director: "Stanley Kubrick", genres: ["Terror", "Drama", "Misterio"], subgenres: ["Terror Psicológico", "Sobrenatural", "Clásicos de Culto"], platforms: ["Max", "Prime Video"], colors: ["#332422", "#13151A"], synopsis: "Una familia se traslada a un aislado hotel de montaña para cuidarlo durante el invierno, donde una presencia siniestra afecta la cordura del padre." },
+      { id: 101, title: "El Exorcista", originalTitle: "The Exorcist", isSpanish: false, year: 1973, decade: "70s", runtime: 122, score: 94, director: "William Friedkin", genres: ["Terror", "Religiosas / Fe y Milagros"], subgenres: ["Sobrenatural", "Clásicos de Culto"], platforms: ["Max", "Prime Video"], colors: ["#222630", "#111318"], synopsis: "Cuando una niña de doce años manifiesta fenómenos inexplicables, su desesperada madre recurre a dos sacerdotes para realizar un exorcismo." },
+      { id: 102, title: "El Sexto Sentido", originalTitle: "The Sixth Sense", isSpanish: false, year: 1999, decade: "90s", runtime: 107, score: 92, director: "M. Night Shyamalan", genres: ["Suspenso / Thriller", "Drama", "Misterio", "Terror"], subgenres: ["Fantasmas / Paranormal", "Sobrenatural"], platforms: ["Disney+"], colors: ["#26242E", "#13151C"], synopsis: "Un psicólogo infantil intenta ayudar a un niño traumatizado que asegura poder ver y hablar con personas fallecidas." },
+      { id: 103, title: "Scream: Grita Antes de Morir", originalTitle: "Scream", isSpanish: false, year: 1996, decade: "90s", runtime: 111, score: 88, director: "Wes Craven", genres: ["Terror", "Misterio"], subgenres: ["Slasher / Asesinos", "Halloween / Brujas", "Clásicos de Culto"], platforms: ["Paramount+", "Pluto TV", "Mercado Play"], colors: ["#242636", "#12131A"], synopsis: "Un asesino enmascarado acecha a los estudiantes de un pequeño pueblo californiano siguiendo las reglas de las películas de terror." },
+      { id: 104, title: "La Bruja", originalTitle: "The Witch", isSpanish: false, year: 2015, decade: "2010s", runtime: 92, score: 90, director: "Robert Eggers", genres: ["Terror", "Misterio", "Histórica"], subgenres: ["Halloween / Brujas", "Terror Psicológico", "Cine Independiente"], platforms: ["Netflix", "Prime Video"], colors: ["#242826", "#121417"], synopsis: "En la Nueva Inglaterra de 1630, una familia puritana exiliada al borde de un bosque oscuro se ve atormentada por fuerzas de brujería." },
+      { id: 105, title: "Estación Zombie: Tren a Busan", originalTitle: "Busanhaeng", isSpanish: false, year: 2016, decade: "2010s", runtime: 118, score: 93, director: "Yeon Sang-ho", genres: ["Terror", "Acción", "Suspenso / Thriller"], subgenres: ["Zombis y Vampiros", "Supervivencia Extrema"], platforms: ["Prime Video", "ViX", "Tubi"], colors: ["#242E38", "#12151C"], synopsis: "Mientras un brote zombi arrasa Corea del Sur, un padre y su hija luchan por sobrevivir a bordo de un tren bala rumbo a Busan." },
+      { id: 106, title: "Los Otros", originalTitle: "The Others", isSpanish: false, year: 2001, decade: "2000s", runtime: 104, score: 89, director: "Alejandro Amenábar", genres: ["Terror", "Misterio", "Suspenso / Thriller"], subgenres: ["Fantasmas / Paranormal", "Terror Psicológico"], platforms: ["Prime Video", "Mercado Play"], colors: ["#262933", "#13151B"], synopsis: "En una mansión aislada y cubierta de niebla tras la Segunda Guerra Mundial, una madre protege a sus dos hijos fotosensibles mientras sospecha que hay intrusos." },
+      { id: 107, title: "El Orfanato", originalTitle: "El orfanato", isSpanish: true, year: 2007, decade: "2000s", runtime: 105, score: 89, director: "J. A. Bayona", genres: ["Terror", "Drama", "Misterio", "Suspenso / Thriller"], subgenres: ["Fantasmas / Paranormal", "Sobrenatural"], platforms: ["ViX", "Prime Video"], colors: ["#26292E", "#13151A"], synopsis: "Una mujer regresa con su familia al antiguo orfanato donde creció con la intención de reabrirlo, pero su hijo comienza a jugar con amigos invisibles." },
+      { id: 108, title: "Abracadabra", originalTitle: "Hocus Pocus", isSpanish: false, year: 1993, decade: "90s", runtime: 96, score: 82, director: "Kenny Ortega", genres: ["Comedia", "Familiar", "Fantasía"], subgenres: ["Halloween / Brujas", "Clásicos de Culto"], platforms: ["Disney+"], colors: ["#2E223D", "#151622"], synopsis: "Tres hermanas brujas del siglo XVII son resucitadas accidentalmente en Salem durante la noche de Halloween por un adolescente recién llegado." },
+
+      // --- JOYAS GRATUITAS EN MÉXICO (ViX, PLUTO TV, CANELA.TV, TUBI, MERCADO PLAY) (12) ---
+      { id: 109, title: "En Busca de la Felicidad", originalTitle: "The Pursuit of Happyness", isSpanish: false, year: 2006, decade: "2000s", runtime: 117, score: 91, director: "Gabriele Muccino", genres: ["Drama", "Biografía"], subgenres: ["Basada en Hechos Reales", "Fe y Superación", "Drama Familiar"], platforms: ["Mercado Play", "Netflix", "ViX"], colors: ["#263442", "#141720"], synopsis: "Un padre soltero lucha contra la adversidad y la falta de hogar en San Francisco mientras realiza una pasantía no remunerada para cambiar su destino." },
+      { id: 110, title: "Mente Indomable", originalTitle: "Good Will Hunting", isSpanish: false, year: 1997, decade: "90s", runtime: 126, score: 94, director: "Gus Van Sant", genres: ["Drama", "Romance"], subgenres: ["Coming-of-Age / Juventud", "Amistad y Camaradería"], platforms: ["Mercado Play", "Pluto TV", "Prime Video"], colors: ["#2A2E3B", "#14161E"], synopsis: "Un joven conserje del MIT con un intelecto matemático prodigioso necesita la ayuda de un psicólogo para encontrar rumbo en su vida." },
+      { id: 111, title: "El Show de Truman", originalTitle: "The Truman Show", isSpanish: false, year: 1998, decade: "90s", runtime: 103, score: 94, director: "Peter Weir", genres: ["Drama", "Comedia", "Ciencia Ficción"], subgenres: ["Parodia / Sátira", "Clásicos de Culto"], platforms: ["Mercado Play", "Paramount+", "Pluto TV"], colors: ["#223547", "#141822"], synopsis: "Un hombre amable lleva una vida aparentemente idílica sin saber que toda su ciudad es un gigantesco estudio de televisión transmitido las 24 horas." },
+      { id: 112, title: "Forrest Gump", originalTitle: "Forrest Gump", isSpanish: false, year: 1994, decade: "90s", runtime: 142, score: 96, director: "Robert Zemeckis", genres: ["Drama", "Romance", "Comedia"], subgenres: ["Histórica", "Amistad y Camaradería", "Clásicos de Culto"], platforms: ["Mercado Play", "Netflix", "Paramount+"], colors: ["#263542", "#141720"], synopsis: "Las décadas de historia estadounidense vistas a través de los ojos de un hombre de Alabama de gran corazón que busca reunirse con su amor de la infancia." },
+      { id: 113, title: "La Vida es Bella", originalTitle: "La vita è bella", isSpanish: false, year: 1997, decade: "90s", runtime: 116, score: 96, director: "Roberto Benigni", genres: ["Drama", "Comedia", "Romance", "Bélico / Guerra"], subgenres: ["Drama Familiar", "Fe y Superación"], platforms: ["ViX", "Prime Video"], colors: ["#332B22", "#15171F"], synopsis: "Durante el Holocausto, un padre judío lleno de imaginación utiliza el humor y un juego inventado para proteger la inocencia de su pequeño hijo." },
+      { id: 114, title: "El Pianista", originalTitle: "The Pianist", isSpanish: false, year: 2002, decade: "2000s", runtime: 150, score: 95, director: "Roman Polanski", genres: ["Biografía", "Drama", "Bélico / Guerra", "Histórica"], subgenres: ["Basada en Hechos Reales", "Supervivencia Extrema"], platforms: ["ViX", "Prime Video", "Tubi"], colors: ["#262930", "#121419"], synopsis: "La conmovedora historia real del brillante pianista polaco Władysław Szpilman y su lucha por sobrevivir en la Varsovia ocupada." },
+      { id: 115, title: "Amélie", originalTitle: "Le Fabuleux Destin d'Amélie Poulain", isSpanish: false, year: 2001, decade: "2000s", runtime: 122, score: 93, director: "Jean-Pierre Jeunet", genres: ["Comedia", "Romance"], subgenres: ["Comedia Romántica", "Cine Independiente"], platforms: ["ViX", "Canela.TV", "Prime Video"], colors: ["#24382E", "#2E2022"], synopsis: "Una joven camarera de Montmartre decide cambiar discretamente la vida de quienes la rodean mientras busca su propio amor." },
+      { id: 116, title: "Diario de una Pasión", originalTitle: "The Notebook", isSpanish: false, year: 2004, decade: "2000s", runtime: 123, score: 88, director: "Nick Cassavetes", genres: ["Romance", "Drama"], subgenres: ["Clásicos de Culto"], platforms: ["Max", "Prime Video"], colors: ["#283442", "#151720"], synopsis: "En una residencia de ancianos, un hombre lee cada día a una mujer con pérdida de memoria la historia de dos jóvenes amantes separados por su clase social." },
+      { id: 117, title: "Creed: Corazón de Campeón", originalTitle: "Creed", isSpanish: false, year: 2015, decade: "2010s", runtime: 133, score: 90, director: "Ryan Coogler", genres: ["Deportes", "Drama"], subgenres: ["Fe y Superación"], platforms: ["Prime Video", "Tubi", "Mercado Play"], colors: ["#332622", "#14161D"], synopsis: "Adonis Johnson, hijo del fallecido campeón Apollo Creed, viaja a Filadelfia para pedirle a Rocky Balboa que sea su entrenador." },
+      { id: 118, title: "Rocky", originalTitle: "Rocky", isSpanish: false, year: 1976, decade: "70s", runtime: 120, score: 94, director: "John G. Avildsen", genres: ["Deportes", "Drama", "Romance"], subgenres: ["Fe y Superación", "Clásicos de Culto"], platforms: ["Prime Video", "Pluto TV", "Mercado Play"], colors: ["#2B2933", "#14151C"], synopsis: "Un humilde boxeador de club de Filadelfia recibe la oportunidad única de enfrentarse al campeón mundial de los pesos pesados." },
+      { id: 119, title: "Atrápame si Puedes", originalTitle: "Catch Me If You Can", isSpanish: false, year: 2002, decade: "2000s", runtime: 141, score: 91, director: "Steven Spielberg", genres: ["Biografía", "Crimen", "Drama"], subgenres: ["Basada en Hechos Reales", "Policiaca"], platforms: ["Paramount+", "Mercado Play", "Netflix"], colors: ["#223142", "#141720"], synopsis: "Antes de cumplir diecinueve años, un brillante estafador se hace pasar con éxito por piloto, médico y fiscal mientras un agente del FBI lo persigue." },
+      { id: 120, title: "El Bueno, el Malo y el Feo", originalTitle: "Il buono, il brutto, il cattivo", isSpanish: false, year: 1966, decade: "PRE70", runtime: 178, score: 95, director: "Sergio Leone", genres: ["Western / Viejo Oeste", "Aventura"], subgenres: ["Clásicos de Culto"], platforms: ["Pluto TV", "Tubi", "Prime Video"], colors: ["#3B2B1E", "#15161D"], synopsis: "Durante la Guerra de Secesión estadounidense, tres pistoleros compiten por encontrar una fortuna en oro enterrada en un remoto cementerio." }
+    ];
+
+    // =========================================================================
+    // 4. ESTADO DE LA APLICACIÓN
+    // =========================================================================
+    let selectedGenres = new Set();
+    let selectedSubgenres = new Set();
+    let matchMode = "OR";
+    let currentMovie = null;
+    let sessionHistory = [];
+    let watchlist = [];
+    let tmdbApiKey = "";
+    let activeSeasonMonth = new Date().getMonth();
+    let posterCache = {};
+
+    try {
+      watchlist = JSON.parse(localStorage.getItem("joshy_ediciones_watchlist_v3") || "[]");
+      tmdbApiKey = localStorage.getItem("joshy_ediciones_tmdb_key") || "";
+      posterCache = JSON.parse(localStorage.getItem("joshy_ediciones_poster_cache_v1") || "{}");
+    } catch (e) {
+      watchlist = [];
+      tmdbApiKey = "";
+      posterCache = {};
+    }
+
+    // =========================================================================
+    // 5. INICIALIZACIÓN SEGURA AL CARGAR LA PÁGINA
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      const monthSelect = document.getElementById("monthThemeSelect");
+      if (monthSelect) {
+        monthSelect.value = String(activeSeasonMonth);
+        monthSelect.addEventListener("change", (e) => {
+          applySeasonTheme(parseInt(e.target.value, 10), false);
+        });
+      }
+
+      applySeasonTheme(activeSeasonMonth, true);
+      renderDropdownOptions("genres", GENRES_26);
+      renderDropdownOptions("subgenres", SUBGENRES_42);
+      onFilterChange();
+      updateWatchlistUI();
+      updateTmdbDot();
+
+      // Cerrar dropdowns al hacer clic fuera
+      document.addEventListener("click", (e) => {
+        const gWrap = document.getElementById("genresDropdownWrapper");
+        const sWrap = document.getElementById("subgenresDropdownWrapper");
+        if (gWrap && !gWrap.contains(e.target)) {
+          document.getElementById("genresDropdownPanel").classList.add("hidden");
+        }
+        if (sWrap && !sWrap.contains(e.target)) {
+          document.getElementById("subgenresDropdownPanel").classList.add("hidden");
+        }
+      });
+
+      // Sorteo inicial automático al abrir la página para mostrar resultado inmediato
+      spinRandomMovie();
+    });
+
+    // =========================================================================
+    // 6. MOTOR ADAPTATIVO ESTACIONAL POR MES + ADORNOS DEL LOGO JOSHY EDICIONES
+    // =========================================================================
+    function applySeasonTheme(monthIndex, silent = false) {
+      const validIndex = Number.isNaN(monthIndex) ? new Date().getMonth() : monthIndex;
+      activeSeasonMonth = validIndex;
+      const theme = MONTHLY_THEMES[validIndex] || MONTHLY_THEMES[11];
+
+      const root = document.documentElement;
+      root.style.setProperty("--season-accent", theme.accent);
+      root.style.setProperty("--season-secondary", theme.secondary);
+      root.style.setProperty("--season-accent-soft", hexToRgba(theme.accent, 0.14));
+      root.style.setProperty("--season-accent-border", hexToRgba(theme.accent, 0.34));
+      root.style.setProperty("--season-glow-1", hexToRgba(theme.accent, 0.09));
+      root.style.setProperty("--season-glow-2", hexToRgba(theme.secondary, 0.06));
+
+      const headerIcon = document.getElementById("seasonHeaderIcon");
+      const badgeIcon = document.getElementById("seasonBadgeIcon");
+      const bannerTitle = document.getElementById("seasonBannerTitle");
+      const bannerSubtitle = document.getElementById("seasonBannerSubtitle");
+      const quickBtnLabel = document.getElementById("seasonQuickBtnLabel");
+      const ornamentEl = document.getElementById("brandSeasonalOrnament");
+
+      if (headerIcon) {
+        headerIcon.className = `ph ${theme.icon} season-accent-text text-sm sm:text-base mr-1.5 flex-shrink-0`;
+      }
+      if (badgeIcon) {
+        badgeIcon.innerHTML = `<i class="ph ${theme.icon}"></i>`;
+      }
+      if (bannerTitle) {
+        bannerTitle.textContent = theme.title;
+      }
+      if (bannerSubtitle) {
+        bannerSubtitle.textContent = theme.subtitle;
+      }
+      if (quickBtnLabel) {
+        quickBtnLabel.textContent = theme.btnLabel;
+      }
+      if (ornamentEl) {
+        ornamentEl.innerHTML = LOGO_CORNER_SVGS[validIndex] || LOGO_CORNER_SVGS[11];
+      }
+
+      if (!silent) {
+        showToast(`Tema adaptado: ${theme.name}`);
+      }
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace("#", "");
+      const bigint = parseInt(clean, 16);
+      const r = (bigint >> 16) & 255;
+      const g = (bigint >> 8) & 255;
+      const b = bigint & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function triggerSeasonalQuickSpin() {
+      const theme = MONTHLY_THEMES[activeSeasonMonth] || MONTHLY_THEMES[11];
+      selectedGenres.clear();
+      selectedSubgenres.clear();
+
+      if (theme.filterType === "genre") {
+        selectedGenres.add(theme.filterValue);
+      } else {
+        selectedSubgenres.add(theme.filterValue);
+      }
+
+      syncDropdownCheckboxes("genres");
+      syncDropdownCheckboxes("subgenres");
+      renderSelectedChips("genres");
+      renderSelectedChips("subgenres");
+      onFilterChange();
+      spinRandomMovie();
+    }
+
+    // =========================================================================
+    // 7. CONTROL DE MULTI-SELECT DROPDOWNS CON BUSCADOR INTERNO
+    // =========================================================================
+    function toggleDropdown(type) {
+      const panel = document.getElementById(`${type}DropdownPanel`);
+      const otherType = type === "genres" ? "subgenres" : "genres";
+      document.getElementById(`${otherType}DropdownPanel`).classList.add("hidden");
+      panel.classList.toggle("hidden");
+
+      if (!panel.classList.contains("hidden")) {
+        const input = document.getElementById(`${type}SearchInput`);
+        input.value = "";
+        filterDropdownList(type);
+        setTimeout(() => input.focus(), 40);
+      }
+    }
+
+    function renderDropdownOptions(type, itemsList) {
+      const container = document.getElementById(`${type}OptionsList`);
+      const targetSet = type === "genres" ? selectedGenres : selectedSubgenres;
+
+      container.innerHTML = itemsList.map(item => {
+        const checked = targetSet.has(item);
+        return `
+          <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-white/[0.05] cursor-pointer text-xs text-gray-200 transition select-none">
+            <input
+              type="checkbox"
+              value="${item}"
+              ${checked ? "checked" : ""}
+              onchange="toggleTagSelection('${type}', '${item}')"
+              class="w-3.5 h-3.5 rounded accent-[#5BB98C] cursor-pointer"
+            />
+            <span class="flex-1 truncate">${item}</span>
+          </label>
+        `;
+      }).join("");
+    }
+
+    function filterDropdownList(type) {
+      const query = document.getElementById(`${type}SearchInput`).value.toLowerCase().trim();
+      const source = type === "genres" ? GENRES_26 : SUBGENRES_42;
+      const filtered = source.filter(item => item.toLowerCase().includes(query));
+      renderDropdownOptions(type, filtered);
+    }
+
+    function toggleTagSelection(type, value) {
+      const targetSet = type === "genres" ? selectedGenres : selectedSubgenres;
+      if (targetSet.has(value)) targetSet.delete(value);
+      else targetSet.add(value);
+
+      renderSelectedChips(type);
+      onFilterChange();
+    }
+
+    function syncDropdownCheckboxes(type) {
+      const source = type === "genres" ? GENRES_26 : SUBGENRES_42;
+      renderDropdownOptions(type, source);
+    }
+
+    function renderSelectedChips(type) {
+      const targetSet = type === "genres" ? selectedGenres : selectedSubgenres;
+      const summaryEl = document.getElementById(`${type}DropdownSummary`);
+      const chipsContainer = document.getElementById(`${type}SelectedChips`);
+      const items = Array.from(targetSet);
+
+      if (items.length === 0) {
+        summaryEl.textContent = type === "genres" ? "Todos los géneros" : "Todos los subgéneros y temas";
+        summaryEl.className = "text-gray-300 truncate pr-2";
+        chipsContainer.classList.add("hidden");
+        chipsContainer.innerHTML = "";
+        return;
+      }
+
+      summaryEl.textContent = `${items.length} seleccionado${items.length > 1 ? "s" : ""}`;
+      summaryEl.className = "season-accent-text font-semibold truncate pr-2";
+      chipsContainer.classList.remove("hidden");
+
+      chipsContainer.innerHTML = items.map(val => `
+        <button
+          type="button"
+          onclick="removeChip('${type}', '${val}')"
+          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg season-accent-pill border text-[11px] font-medium hover:brightness-110 transition"
+        >
+          <span>${val}</span>
+          <i class="ph ph-x text-[10px]"></i>
+        </button>
+      `).join("");
+    }
+
+    function removeChip(type, value) {
+      const targetSet = type === "genres" ? selectedGenres : selectedSubgenres;
+      targetSet.delete(value);
+      syncDropdownCheckboxes(type);
+      renderSelectedChips(type);
+      onFilterChange();
+    }
+
+    function clearSelection(type) {
+      const targetSet = type === "genres" ? selectedGenres : selectedSubgenres;
+      targetSet.clear();
+      syncDropdownCheckboxes(type);
+      renderSelectedChips(type);
+      onFilterChange();
+    }
+
+    function quickFilterTag(type, value) {
+      selectedGenres.clear();
+      selectedSubgenres.clear();
+      if (type === "genre") selectedGenres.add(value);
+      else selectedSubgenres.add(value);
+
+      syncDropdownCheckboxes("genres");
+      syncDropdownCheckboxes("subgenres");
+      renderSelectedChips("genres");
+      renderSelectedChips("subgenres");
+      onFilterChange();
+      spinRandomMovie();
+    }
+
+    // =========================================================================
+    // 8. LÓGICA DE FILTRADO Y CONTADORES
+    // =========================================================================
+    function setMatchMode(mode) {
+      matchMode = mode;
+      const orBtn = document.getElementById("modeOrBtn");
+      const andBtn = document.getElementById("modeAndBtn");
+      const desc = document.getElementById("matchModeDesc");
+
+      if (mode === "OR") {
+        orBtn.className = "py-2 px-3 rounded-lg text-xs font-semibold transition season-accent-bg";
+        andBtn.className = "py-2 px-3 rounded-lg text-xs font-medium transition text-gray-400 hover:text-white";
+        desc.textContent = "Al menos una coincidencia";
+      } else {
+        andBtn.className = "py-2 px-3 rounded-lg text-xs font-semibold transition season-accent-bg";
+        orBtn.className = "py-2 px-3 rounded-lg text-xs font-medium transition text-gray-400 hover:text-white";
+        desc.textContent = "Todas las etiquetas a la vez";
+      }
+      onFilterChange();
+    }
+
+    function switchToOrModeAndSpin() {
+      setMatchMode("OR");
+      spinRandomMovie();
+    }
+
+    function toggleFreeOnly() {
+      const select = document.getElementById("platformSelect");
+      select.value = select.value === "FREE_ONLY" ? "ALL" : "FREE_ONLY";
+      onFilterChange();
+    }
+
+    function quickFreeSpin() {
+      document.getElementById("platformSelect").value = "FREE_ONLY";
+      onFilterChange();
+      spinRandomMovie();
+    }
+
+    function onSliderUpdate() {
+      document.getElementById("minRatingVal").textContent = document.getElementById("minRatingSlider").value;
+      document.getElementById("maxRuntimeVal").textContent = document.getElementById("maxRuntimeSlider").value;
+      onFilterChange();
+    }
+
+    function getFilteredMovies() {
+      const platform = document.getElementById("platformSelect").value;
+      const decade = document.getElementById("decadeSelect").value;
+      const minRating = parseInt(document.getElementById("minRatingSlider").value, 10);
+      const maxRuntime = parseInt(document.getElementById("maxRuntimeSlider").value, 10);
+
+      const gArr = Array.from(selectedGenres);
+      const sArr = Array.from(selectedSubgenres);
+
+      return MOVIES_CATALOG.filter(movie => {
+        if (platform === "FREE_ONLY") {
+          const isFree = movie.platforms.some(p => FREE_PLATFORMS.includes(p));
+          if (!isFree) return false;
+        } else if (platform !== "ALL") {
+          if (!movie.platforms.includes(platform)) return false;
+        }
+
+        if (gArr.length > 0 || sArr.length > 0) {
+          if (matchMode === "OR") {
+            const matchG = gArr.some(g => movie.genres.includes(g));
+            const matchS = sArr.some(s => movie.subgenres.includes(s));
+            if (!matchG && !matchS) return false;
+          } else {
+            const matchAllG = gArr.every(g => movie.genres.includes(g));
+            const matchAllS = sArr.every(s => movie.subgenres.includes(s));
+            if (!matchAllG || !matchAllS) return false;
+          }
+        }
+
+        if (decade !== "ALL" && movie.decade !== decade) return false;
+        if (movie.score < minRating) return false;
+        if (movie.runtime > maxRuntime) return false;
+
+        return true;
+      });
+    }
+
+    function onFilterChange() {
+      const results = getFilteredMovies();
+      const countEl = document.getElementById("matchingCount");
+      countEl.textContent = results.length;
+      countEl.className = results.length > 0 ? "season-accent-text font-semibold" : "text-rose-400 font-semibold";
+
+      const pVal = document.getElementById("platformSelect").value;
+      const freeBtn = document.getElementById("freeOnlyToggleBtn");
+      if (pVal === "FREE_ONLY") {
+        freeBtn.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sageFree text-[#0B0D12] transition";
+      } else {
+        freeBtn.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-sageFree/15 text-sageFree border border-sageFree/30 hover:bg-sageFree/25 transition";
+      }
+    }
+
+    function resetAllFilters() {
+      selectedGenres.clear();
+      selectedSubgenres.clear();
+      syncDropdownCheckboxes("genres");
+      syncDropdownCheckboxes("subgenres");
+      renderSelectedChips("genres");
+      renderSelectedChips("subgenres");
+
+      document.getElementById("platformSelect").value = "ALL";
+      document.getElementById("decadeSelect").value = "ALL";
+      document.getElementById("minRatingSlider").value = 0;
+      document.getElementById("maxRuntimeSlider").value = 240;
+      document.getElementById("minRatingVal").textContent = "0";
+      document.getElementById("maxRuntimeVal").textContent = "240";
+
+      setMatchMode("OR");
+      onFilterChange();
+      showToast("Filtros restablecidos");
+    }
+
+    // =========================================================================
+    // 9. FORMATEO DE TÍTULO (CON TÍTULO ORIGINAL ENTRE PARÉNTESIS EN EXTRANJERAS)
+    // =========================================================================
+    function formatDisplayTitle(movie) {
+      if (movie.isSpanish) {
+        return movie.title;
+      }
+      const orig = (movie.originalTitle || "").trim();
+      const esp = (movie.title || "").trim();
+      if (!orig || orig.toLowerCase() === esp.toLowerCase()) {
+        return esp;
+      }
+      return `${esp} (${orig})`;
+    }
+
+    // =========================================================================
+    // 10. CARGADOR AUTOMÁTICO DE PORTADAS REALES (ITUNES API + WIKIPEDIA API)
+    // =========================================================================
+    async function fetchRealMoviePoster(movie) {
+      if (movie.posterUrl) return movie.posterUrl;
+
+      const cacheKey = `${movie.id}_${movie.year}`;
+      if (posterCache[cacheKey]) {
+        return posterCache[cacheKey];
+      }
+
+      const searchQueries = [
+        { term: `${movie.originalTitle || movie.title} ${movie.year}`, country: "mx" },
+        { term: `${movie.originalTitle || movie.title}`, country: "us" },
+        { term: `${movie.title} ${movie.year}`, country: "mx" }
+      ];
+
+      for (const q of searchQueries) {
+        try {
+          const url = `https://itunes.apple.com/search?term=${encodeURIComponent(q.term)}&entity=movie&country=${q.country}&limit=5`;
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data.results && data.results.length > 0) {
+            const targetYear = Number(movie.year);
+            const bestMatch = data.results.find(item => {
+              const rYear = item.releaseDate ? parseInt(item.releaseDate.slice(0, 4), 10) : 0;
+              return Math.abs(rYear - targetYear) <= 2 && item.artworkUrl100;
+            }) || data.results.find(item => item.artworkUrl100);
+
+            if (bestMatch && bestMatch.artworkUrl100) {
+              const hdPoster = bestMatch.artworkUrl100.replace("100x100bb", "600x900bb");
+              savePosterToCache(cacheKey, hdPoster);
+              return hdPoster;
+            }
+          }
+        } catch (err) {
+          // Siguiente intento
+        }
+      }
+
+      const wikiCandidates = [
+        { lang: "en", title: `${movie.originalTitle || movie.title} (${movie.year} film)` },
+        { lang: "en", title: `${movie.originalTitle || movie.title} (film)` },
+        { lang: "en", title: `${movie.originalTitle || movie.title}` },
+        { lang: "es", title: `${movie.title} (película de ${movie.year})` },
+        { lang: "es", title: `${movie.title} (película)` },
+        { lang: "es", title: `${movie.title}` }
+      ];
+
+      for (const w of wikiCandidates) {
+        try {
+          const wikiUrl = `https://${w.lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(w.title)}`;
+          const res = await fetch(wikiUrl);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data.thumbnail && data.thumbnail.source) {
+            const imgSrc = data.originalimage?.source || data.thumbnail.source;
+            savePosterToCache(cacheKey, imgSrc);
+            return imgSrc;
+          }
+        } catch (err) {
+          // Continuar
+        }
+      }
+
+      return null;
+    }
+
+    function savePosterToCache(key, url) {
+      posterCache[key] = url;
+      try {
+        localStorage.setItem("joshy_ediciones_poster_cache_v1", JSON.stringify(posterCache));
+      } catch (e) {
+        // Ignorar límite de almacenamiento
+      }
+    }
+
+    function renderFallbackPosterHtml(movie, isLoading = false) {
+      const [c1, c2] = movie.colors || ["#232A3B", "#131620"];
+      const mainGenre = (movie.genres || ["Cine"])[0];
+      return `
+        <div class="w-full h-full p-6 flex flex-col justify-between relative select-none ${isLoading ? "poster-loading-pulse" : ""}" style="background: linear-gradient(155deg, ${c1} 0%, ${c2} 95%);">
+          <div class="flex items-center justify-between text-[10px] tracking-[0.14em] uppercase text-white/60 font-medium">
+            <span>Joshy Ediciones</span>
+            <span>${movie.year}</span>
+          </div>
+
+          <div class="my-auto py-4">
+            <p class="text-[11px] uppercase tracking-[0.14em] season-accent-text font-semibold mb-2">
+              ${mainGenre}
+            </p>
+            <h3 class="font-display font-bold text-xl sm:text-2xl leading-tight tracking-tight text-white">
+              ${movie.title}
+            </h3>
+            ${!movie.isSpanish && movie.originalTitle && movie.originalTitle !== movie.title
+              ? `<p class="text-xs text-white/55 mt-1.5 italic">${movie.originalTitle}</p>`
+              : ""}
+          </div>
+
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-white/65 font-medium">
+            <span>${isLoading ? "Cargando portada..." : "Streaming MX"}</span>
+            <span>${movie.score} pts</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. SORTEO ALEATORIO Y RENDERIZADO DE RESULTADO
+    // =========================================================================
+    async function spinRandomMovie() {
+      const btn = document.getElementById("spinMainBtn");
+      const icon = document.getElementById("spinMainIcon");
+      const shell = document.getElementById("resultCardShell");
+
+      if (tmdbApiKey && tmdbApiKey.trim().length > 12) {
+        await fetchRandomFromTmdb();
+        return;
+      }
+
+      const candidates = getFilteredMovies();
+      document.getElementById("emptyStateView").classList.add("hidden");
+
+      if (candidates.length === 0) {
+        document.getElementById("movieResultView").classList.add("hidden");
+        document.getElementById("emptyResultView").classList.remove("hidden");
+        return;
+      }
+
+      document.getElementById("emptyResultView").classList.add("hidden");
+
+      let pool = candidates;
+      if (candidates.length > 1 && currentMovie) {
+        pool = candidates.filter(m => m.id !== currentMovie.id);
+      }
+
+      btn.disabled = true;
+      icon.classList.add("animate-spin");
+      shell.classList.add("spinning-card");
+
+      setTimeout(async () => {
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        currentMovie = picked;
+        document.getElementById("movieResultView").classList.remove("hidden");
+        await renderMovieResult(picked);
+        recordSessionHistory(picked);
+
+        btn.disabled = false;
+        icon.classList.remove("animate-spin");
+        shell.classList.remove("spinning-card");
+      }, 200);
+    }
+
+    async function renderMovieResult(movie) {
+      const view = document.getElementById("movieResultView");
+      view.classList.remove("animate-card-reveal");
+      void view.offsetWidth;
+      view.classList.add("animate-card-reveal");
+
+      const displayTitle = formatDisplayTitle(movie);
+
+      document.getElementById("movieYearText").textContent = movie.year;
+      document.getElementById("movieRuntimeText").innerHTML = `<i class="ph ph-clock"></i> ${movie.runtime} min`;
+      document.getElementById("movieTitleText").textContent = displayTitle;
+      document.getElementById("movieDirectorText").textContent = movie.director
+        ? `Dir. ${movie.director}`
+        : "Streaming en México";
+      document.getElementById("movieSynopsisText").textContent = movie.synopsis;
+
+      const score = Math.min(100, Math.max(0, movie.score));
+      document.getElementById("movieScoreNumber").textContent = score;
+      const circumference = 2 * Math.PI * 19; // 119.38
+      const offset = circumference - (score / 100) * circumference;
+      document.getElementById("scoreRingProgress").style.strokeDashoffset = offset.toFixed(2);
+
+      const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(`ver "${movie.title}" (${movie.year}) donde ver mexico`)}`;
+      document.getElementById("whereToWatchLink").href = searchUrl;
+
+      const badgesContainer = document.getElementById("movieBadgesContainer");
+      const allLabels = [...(movie.genres || []), ...(movie.subgenres || [])];
+      badgesContainer.innerHTML = allLabels.map(lbl => `
+        <span class="px-3 py-1 rounded-full bg-white/[0.04] border hairline text-xs text-gray-300 font-medium">
+          ${lbl}
+        </span>
+      `).join("");
+
+      const posterBox = document.getElementById("posterContainer");
+      const cacheKey = `${movie.id}_${movie.year}`;
+      const cachedUrl = movie.posterUrl || posterCache[cacheKey];
+
+      if (cachedUrl) {
+        posterBox.innerHTML = `
+          <img
+            src="${cachedUrl}"
+            alt="Portada de ${displayTitle}"
+            class="w-full h-full object-cover transition-opacity duration-300"
+            onerror="this.parentElement.innerHTML = renderFallbackPosterHtml(currentMovie, false)"
+          />
+        `;
+      } else {
+        posterBox.innerHTML = renderFallbackPosterHtml(movie, true);
+        const requestedId = movie.id;
+        fetchRealMoviePoster(movie).then(resolvedUrl => {
+          if (!currentMovie || currentMovie.id !== requestedId) return;
+          if (resolvedUrl) {
+            posterBox.innerHTML = `
+              <img
+                src="${resolvedUrl}"
+                alt="Portada de ${displayTitle}"
+                class="w-full h-full object-cover animate-card-reveal"
+                onerror="this.parentElement.innerHTML = renderFallbackPosterHtml(currentMovie, false)"
+              />
+            `;
+          } else {
+            posterBox.innerHTML = renderFallbackPosterHtml(movie, false);
+          }
+        });
+      }
+
+      const platformsBox = document.getElementById("moviePlatformsContainer");
+      const freeNotice = document.getElementById("movieFreeNotice");
+      let hasFree = false;
+
+      platformsBox.innerHTML = movie.platforms.map(p => {
+        const isFree = FREE_PLATFORMS.includes(p) || p.toLowerCase().includes("gratis");
+        if (isFree) hasFree = true;
+        return `
+          <a
+            href="https://www.google.com/search?q=${encodeURIComponent(`ver "${movie.title}" en ${p} mexico`)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-medium border transition hover:brightness-110 ${
+              isFree
+                ? "bg-sageFree/15 text-sageFree border-sageFree/35"
+                : "bg-white/[0.04] text-gray-200 border-white/[0.09]"
+            }"
+          >
+            ${isFree ? '<span class="w-1.5 h-1.5 rounded-full bg-sageFree"></span>' : '<i class="ph ph-play text-gray-400 text-xs"></i>'}
+            <span>${p}${isFree && !p.includes("Gratis") ? " (Gratis)" : ""}</span>
+          </a>
+        `;
+      }).join("");
+
+      if (hasFree) freeNotice.classList.remove("hidden");
+      else freeNotice.classList.add("hidden");
+
+      syncWatchlistButton(movie);
+    }
+
+    // =========================================================================
+    // 12. INTEGRACIÓN OPCIONAL CON TMDB EN VIVO (REGIÓN MX)
+    // =========================================================================
+    async function fetchRandomFromTmdb() {
+      const btn = document.getElementById("spinMainBtn");
+      const icon = document.getElementById("spinMainIcon");
+      btn.disabled = true;
+      icon.classList.add("animate-spin");
+
+      try {
+        const minVote = (parseInt(document.getElementById("minRatingSlider").value, 10) / 10).toFixed(1);
+        const maxRuntime = document.getElementById("maxRuntimeSlider").value;
+        const page = Math.floor(Math.random() * 5) + 1;
+
+        const url = `https://api.themoviedb.org/3/discover/movie?api_key=${encodeURIComponent(tmdbApiKey)}&language=es-MX&watch_region=MX&sort_by=popularity.desc&vote_average.gte=${minVote}&with_runtime.lte=${maxRuntime}&page=${page}`;
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("API Key inválida");
+        const data = await response.json();
+
+        if (!data.results || data.results.length === 0) throw new Error("Sin resultados");
+
+        const pick = data.results[Math.floor(Math.random() * data.results.length)];
+        const provRes = await fetch(`https://api.themoviedb.org/3/movie/${pick.id}/watch/providers?api_key=${encodeURIComponent(tmdbApiKey)}`);
+        const provData = await provRes.json();
+        const mx = provData.results?.MX || {};
+
+        const platforms = [];
+        (mx.free || []).forEach(p => platforms.push(`${p.provider_name} (Gratis)`));
+        (mx.ads || []).forEach(p => platforms.push(`${p.provider_name} (Gratis)`));
+        (mx.flatrate || []).forEach(p => platforms.push(p.provider_name));
+
+        const movieObj = {
+          id: `tmdb_${pick.id}`,
+          title: pick.title,
+          originalTitle: pick.original_title,
+          isSpanish: pick.original_language === "es",
+          director: "TMDB México",
+          year: (pick.release_date || "2024").slice(0, 4),
+          genres: ["Catálogo TMDB MX"],
+          subgenres: [],
+          runtime: parseInt(maxRuntime, 10) > 120 ? 115 : parseInt(maxRuntime, 10),
+          score: Math.round((pick.vote_average || 7.5) * 10),
+          posterUrl: pick.poster_path ? `https://image.tmdb.org/t/p/w500${pick.poster_path}` : null,
+          platforms: platforms.length > 0 ? platforms.slice(0, 5) : ["Consultar disponibilidad en MX"],
+          synopsis: pick.overview || "Sinopsis disponible en español."
+        };
+
+        currentMovie = movieObj;
+        document.getElementById("emptyStateView").classList.add("hidden");
+        document.getElementById("emptyResultView").classList.add("hidden");
+        document.getElementById("movieResultView").classList.remove("hidden");
+        await renderMovieResult(movieObj);
+        recordSessionHistory(movieObj);
+      } catch (e) {
+        showToast("Usando base curada local");
+        tmdbApiKey = "";
+        updateTmdbDot();
+        spinRandomMovie();
+      } finally {
+        btn.disabled = false;
+        icon.classList.remove("animate-spin");
+      }
+    }
+
+    // =========================================================================
+    // 13. MI LISTA (LOCALSTORAGE) E HISTORIAL DE SESIÓN
+    // =========================================================================
+    function toggleWatchlistCurrent() {
+      if (!currentMovie) return;
+      const index = watchlist.findIndex(m => String(m.id) === String(currentMovie.id));
+      if (index === -1) {
+        watchlist.unshift(currentMovie);
+        showToast(`"${formatDisplayTitle(currentMovie)}" guardada en Mi Lista`);
+      } else {
+        watchlist.splice(index, 1);
+        showToast(`"${formatDisplayTitle(currentMovie)}" eliminada de Mi Lista`);
+      }
+      localStorage.setItem("joshy_ediciones_watchlist_v3", JSON.stringify(watchlist));
+      updateWatchlistUI();
+      syncWatchlistButton(currentMovie);
+    }
+
+    function syncWatchlistButton(movie) {
+      const exists = watchlist.some(m => String(m.id) === String(movie.id));
+      const icon = document.getElementById("watchlistBtnIcon");
+      const label = document.getElementById("watchlistBtnLabel");
+      if (exists) {
+        icon.className = "ph-fill ph-bookmark-simple season-accent-text text-base";
+        label.textContent = "En Mi Lista";
+      } else {
+        icon.className = "ph ph-bookmark-simple season-accent-text text-base";
+        label.textContent = "Guardar en Mi Lista";
+      }
+    }
+
+    function updateWatchlistUI() {
+      document.getElementById("watchlistBadge").textContent = watchlist.length;
+      const body = document.getElementById("watchlistDrawerBody");
+
+      if (watchlist.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-16 text-gray-400">
+            <i class="ph ph-bookmark-simple text-4xl text-gray-600 mb-3"></i>
+            <p class="text-sm font-medium text-gray-300">Aún no tienes películas guardadas</p>
+            <p class="text-xs mt-1">Guarda tus recomendaciones favoritas para verlas después.</p>
+          </div>
+        `;
+        return;
+      }
+
+      body.innerHTML = watchlist.map(m => `
+        <div class="p-4 rounded-2xl bg-[#0C0E14] border hairline flex items-start justify-between gap-3">
+          <div class="cursor-pointer flex-1" onclick="loadMovieById('${m.id}')">
+            <div class="text-xs text-gray-400 mb-1">
+              <span class="season-accent-text font-semibold">${m.year}</span> &bull; ${(m.genres || []).slice(0, 2).join(", ")}
+            </div>
+            <h4 class="text-sm font-semibold text-white hover:underline">${formatDisplayTitle(m)}</h4>
+            <p class="text-xs text-sageFree mt-1.5">${m.platforms.join(" • ")}</p>
+          </div>
+          <button type="button" onclick="removeWatchlistItem('${m.id}')" title="Quitar" class="p-1.5 rounded-lg hover:bg-white/[0.06] text-gray-400 hover:text-rose-400 transition">
+            <i class="ph ph-trash"></i>
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function removeWatchlistItem(id) {
+      watchlist = watchlist.filter(m => String(m.id) !== String(id));
+      localStorage.setItem("joshy_ediciones_watchlist_v3", JSON.stringify(watchlist));
+      updateWatchlistUI();
+      if (currentMovie && String(currentMovie.id) === String(id)) {
+        syncWatchlistButton(currentMovie);
+      }
+    }
+
+    function recordSessionHistory(movie) {
+      sessionHistory = sessionHistory.filter(m => String(m.id) !== String(movie.id));
+      sessionHistory.unshift(movie);
+      if (sessionHistory.length > 8) sessionHistory.pop();
+
+      const container = document.getElementById("historyBarContainer");
+      const row = document.getElementById("historyItemsRow");
+      container.classList.remove("hidden");
+
+      row.innerHTML = sessionHistory.map(m => `
+        <button type="button" onclick="loadMovieById('${m.id}')" class="whitespace-nowrap px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border hairline text-xs text-gray-300 hover:text-white flex items-center gap-2 transition">
+          <span class="season-accent-text font-semibold">${m.year}</span>
+          <span>${formatDisplayTitle(m)}</span>
+        </button>
+      `).join("");
+    }
+
+    function clearSessionHistory() {
+      sessionHistory = [];
+      document.getElementById("historyBarContainer").classList.add("hidden");
+    }
+
+    async function loadMovieById(id) {
+      const found = watchlist.find(m => String(m.id) === String(id)) || sessionHistory.find(m => String(m.id) === String(id));
+      if (found) {
+        currentMovie = found;
+        document.getElementById("emptyStateView").classList.add("hidden");
+        document.getElementById("emptyResultView").classList.add("hidden");
+        document.getElementById("movieResultView").classList.remove("hidden");
+        await renderMovieResult(found);
+
+        const drawer = document.getElementById("watchlistDrawer");
+        if (!drawer.classList.contains("translate-x-full")) {
+          toggleDrawer();
+        }
+      }
+    }
+
+    // =========================================================================
+    // 14. MODALES, CAJÓN Y UTILIDADES
+    // =========================================================================
+    function toggleDrawer() {
+      const drawer = document.getElementById("watchlistDrawer");
+      const backdrop = document.getElementById("drawerBackdrop");
+      const isClosed = drawer.classList.contains("translate-x-full");
+      if (isClosed) {
+        backdrop.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+      } else {
+        drawer.classList.add("translate-x-full");
+        backdrop.classList.add("hidden");
+      }
+    }
+
+    function openTmdbModal() {
+      document.getElementById("tmdbKeyInput").value = tmdbApiKey;
+      document.getElementById("tmdbModal").classList.remove("hidden");
+    }
+
+    function closeTmdbModal() {
+      document.getElementById("tmdbModal").classList.add("hidden");
+    }
+
+    function saveTmdbApiKey() {
+      const val = document.getElementById("tmdbKeyInput").value.trim();
+      tmdbApiKey = val;
+      localStorage.setItem("joshy_ediciones_tmdb_key", val);
+      updateTmdbDot();
+      closeTmdbModal();
+      showToast(val ? "Catálogo TMDB MX conectado" : "Usando base curada local");
+    }
+
+    function clearTmdbApiKey() {
+      tmdbApiKey = "";
+      localStorage.removeItem("joshy_ediciones_tmdb_key");
+      document.getElementById("tmdbKeyInput").value = "";
+      updateTmdbDot();
+      closeTmdbModal();
+      showToast("Base curada local activada");
+    }
+
+    function updateTmdbDot() {
+      const dot = document.getElementById("tmdbActiveDot");
+      if (tmdbApiKey) dot.classList.remove("hidden");
+      else dot.classList.add("hidden");
+    }
+
+    function copyShareText() {
+      if (!currentMovie) return;
+      const msg = `Joshy Ediciones — Qué Ver Hoy:\n"${formatDisplayTitle(currentMovie)}" (${currentMovie.year})\nPuntaje: ${currentMovie.score}/100\nDisponible en México: ${currentMovie.platforms.join(", ")}`;
+      const temp = document.createElement("textarea");
+      temp.value = msg;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast("Recomendación copiada al portapapeles");
+    }
+
+    let toastTimeout = null;
+    function showToast(text) {
+      const toast = document.getElementById("toastBanner");
+      document.getElementById("toastText").textContent = text;
+      toast.classList.remove("opacity-0", "pointer-events-none");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("opacity-0", "pointer-events-none");
+      }, 2600);
+    }
+  </script>
+</body>
+</html>
